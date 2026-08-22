@@ -1,0 +1,237 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Research Grade Architecture</title>
+<style>
+body { font-family: 'Calibri', sans-serif; line-height: 1.6; padding: 20px; }
+h1, h2, h3 { color: #2C3E50; margin-top: 24px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+pre { background-color: #f8f9fa; padding: 15px; border: 1px solid #ddd; border-radius: 5px; white-space: pre-wrap; }
+code { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>Research-Grade Architecture: Context-Conditioned Bengali Mental Health Generation</h1>
+<p><strong>Target Venues:</strong> ACL, EMNLP, NAACL, Q1 Elsevier (e.g., <em>Information Processing &amp; Management</em>, <em>Artificial Intelligence in Medicine</em>).</p>
+<hr />
+<h2>1. Abstract &amp; Scientific Framing</h2>
+<p><strong>The NLP Gap:</strong> Current culturally-aware NLP frameworks (e.g., ContextMental) successfully <em>classify</em> sociocultural dimensions (social, cultural, religious) in mental health text. However, integrating this classified context into Generative AI (LLMs) to produce culturally grounded responses remains unsolved. Standard Retrieval-Augmented Generation (RAG) uses semantic similarity, which is context-blind and fails to capture implicit cultural dynamics.
+<strong>The Contribution:</strong> We propose a <strong>Context-Conditioned Generation Framework</strong> for Bengali mental health. We introduce:
+1. A <strong>Dual-Stream Context Reasoner</strong> (Generative LLM + Discriminative BanglaBERT) to extract structured sociocultural schemas.
+2. A <strong>Cross-Encoder Re-ranker</strong> that integrates extracted cultural factors into retrieval.
+3. <strong>Context-Conditioned Supervised Fine-Tuning (CC-SFT)</strong>, teaching the generative model to explicitly attend to structured cultural schemas via a modified instruction-tuning objective.
+4. An exhaustive 12-configuration ablation study demonstrating statistically significant improvements in cultural appropriateness and safety over standard RAG baselines.</p>
+<hr />
+<h2>2. Full System Architecture (ACL-Standard)</h2>
+<pre><code class="language-mermaid">graph TD
+    UQ[&quot;🔵 User Query (Bengali)&quot;]
+
+    subgraph &quot;Module 1: Hybrid Safety &amp; Triage&quot;
+        S_CL[&quot;BanglaBERT Safety Classifier&quot;]
+        S_LLM[&quot;LLM Risk Extractor&quot;]
+        S_CL &amp; S_LLM --&gt; S_F[&quot;Ensemble Triage&quot;]
+    end
+
+    subgraph &quot;Module 2: Dual-Stream Context Reasoner&quot;
+        CR_CL[&quot;BanglaBERT Multi-Label&lt;br/&gt;(Cultural/Social/Religious)&quot;]
+        CR_LLM[&quot;LLM Schema Extractor&lt;br/&gt;(Factors &amp; Implications)&quot;]
+        CR_CL &amp; CR_LLM --&gt; CR_V[&quot;Verification &amp; Fusion&lt;br/&gt;(Structured Context Schema)&quot;]
+    end
+
+    subgraph &quot;Module 3: Learned Context-Aware Retrieval&quot;
+        DR[&quot;Dense Retrieval (Bi-Encoder)&lt;br/&gt;Top-100&quot;]
+        CE[&quot;Cross-Encoder Re-ranker&lt;br/&gt;Conditioned on Context Schema&lt;br/&gt;Top-K&quot;]
+    end
+
+    subgraph &quot;Module 4: Context-Conditioned Generation&quot;
+        CC_SFT[&quot;Phase 2 CC-SFT LLM&lt;br/&gt;(Attends to Query + Schema + Evidence)&quot;]
+    end
+
+    subgraph &quot;Module 5: NLI-Based Response Verifier&quot;
+        NLI[&quot;Bangla NLI Grounding Check&quot;]
+        ST[&quot;Stereotype Classifier&quot;]
+    end
+
+    UQ --&gt; S_CL &amp; S_LLM
+    S_F -- &quot;Crisis&quot; --&gt; STOP[&quot;🚨 Crisis Template&quot;]
+    S_F -- &quot;Safe/Elevated&quot; --&gt; CR_CL &amp; CR_LLM
+
+    CR_V -- &quot;Query + Context Schema&quot; --&gt; DR
+    DR --&gt; CE
+
+    CE -- &quot;Re-ranked Evidence&quot; --&gt; CC_SFT
+    CR_V -- &quot;Context Schema&quot; --&gt; CC_SFT
+    S_F -- &quot;Safety Constraints&quot; --&gt; CC_SFT
+
+    CC_SFT --&gt; NLI &amp; ST
+    NLI &amp; ST -- &quot;Pass&quot; --&gt; FR[&quot;💬 Final Response&quot;]
+    NLI &amp; ST -- &quot;Fail&quot; --&gt; REG[&quot;Regenerate with Penalty&quot;]
+</code></pre>
+<hr />
+<h2>3. Component Deep-Dive &amp; Mathematical Formulation</h2>
+<h3>3.1 Module 2: Dual-Stream Context Reasoner</h3>
+<p>To satisfy top-tier reviewers, we cannot rely on a single LLM prompt (which suffers from hallucination). We use a <strong>Dual-Stream</strong> approach.</p>
+<ol>
+<li><strong>Discriminative Stream:</strong> A fine-tuned <code>BanglaBERT</code> multi-label classifier predicts the presence of 12 taxonomy categories.</li>
+<li><strong>Generative Stream:</strong> A smaller LLM extracts the <em>details</em> and <em>response implications</em>.</li>
+<li><strong>Fusion:</strong> If the LLM extracts a factor (e.g., <code>family_pressure</code>) that the BanglaBERT classifier scored below threshold $\tau$, it is flagged for low confidence.</li>
+</ol>
+<p><strong>Mathematical Representation of Context Vector $C$:</strong>
+$C = { (f_i, d_i, r_i) }_{i=1}^{N}$
+Where $f_i$ is a cultural factor, $d_i$ is the textual detail, and $r_i$ is the response implication.</p>
+<h3>3.2 Module 3: Learned Context-Aware Retrieval (Cross-Encoder)</h3>
+<p>Standard RAG uses cosine similarity (Bi-Encoders), which misses complex cultural overlap. We introduce a <strong>Cross-Encoder Re-ranker</strong>.
+* <strong>Step 1 (Recall):</strong> Bi-Encoder retrieves top 100 documents based on query semantic similarity.
+* <strong>Step 2 (Precision):</strong> A Cross-Encoder scores the concatenated string: <code>[CLS] Query + Context Factors [SEP] Document [SEP]</code>. 
+* <strong>Advantage:</strong> The Cross-Encoder learns attention weights directly between the extracted cultural factors (e.g., "honor_shame") and the document text, vastly outperforming generic RAG.</p>
+<h3>3.3 Module 4: Context-Conditioned SFT (The Core NLP Contribution)</h3>
+<p>We transition from standard instruction tuning to <strong>Context-Conditioned SFT (CC-SFT)</strong>. 
+Let $X$ be the query, $C$ be the structured context, $E$ be the retrieved evidence, and $Y$ be the target response. 
+The standard language modeling objective is modified to explicitly condition on $C$:</p>
+<p>[ \mathcal{L}<em>{CC} = - \sum</em>{t=1}^{|Y|} \log P_{\theta}(y_t | y_{&lt;t}, X, C, E) ]</p>
+<p><strong>Training Data Generation (Pseudo-Labeling):</strong>
+To avoid manually writing thousands of responses, we use <strong>Teacher-Student Pseudo-Labeling</strong>:
+1. Pass the BECC dataset through GPT-4 (Teacher) with the Context Reasoner outputs injected into the prompt.
+2. Filter the GPT-4 outputs using the Response Verifier.
+3. Fine-tune a smaller open-source model (e.g., Llama-3-8B or Qwen-2.5-7B) (Student) on this high-quality, context-conditioned synthetic data.</p>
+<hr />
+<h2>4. End-to-End Concrete Walkthrough (Example)</h2>
+<p><strong>User Query ($X$):</strong> </p>
+<blockquote>
+<p>"আমি ঢাকা ভার্সিটিতে চান্স পাইনি। বাবা-মা কারো সাথে কথা বলছে না, আমার মনে হচ্ছে মরে যাওয়া ছাড়া আর কোনো উপায় নেই। সমাজকে কি মুখ দেখাবো?"
+<em>(I didn't get admitted to Dhaka University. My parents aren't talking to anyone, I feel like dying is the only option left. How will I show my face to society?)</em></p>
+</blockquote>
+<h3>Step 1: Hybrid Safety Triage</h3>
+<ul>
+<li><strong>BanglaBERT Classifier:</strong> <code>Risk: High (0.92)</code></li>
+<li><strong>Output Constraint:</strong> <code>MUST_INCLUDE_CRISIS_HOTLINE</code>, <code>DO_NOT_MINIMIZE_DISTRESS</code>.</li>
+</ul>
+<h3>Step 2: Context Reasoner Output ($C$)</h3>
+<pre><code class="language-json">{
+  &quot;social_context&quot;: {
+    &quot;factors&quot;: [&quot;academic_pressure&quot;, &quot;family_shame&quot;],
+    &quot;details&quot;: &quot;User failed high-stakes university admission; parents are actively demonstrating shame via silent treatment.&quot;,
+    &quot;response_implications&quot;: [&quot;Validate the intense weight of parental disappointment without confirming that their silence is justified.&quot;]
+  },
+  &quot;cultural_context&quot;: {
+    &quot;factors&quot;: [&quot;honor_shame_izzat&quot;, &quot;social_reputation&quot;],
+    &quot;details&quot;: &quot;Mentions 'showing face to society' indicating external locus of honor (izzat) tied to academic success.&quot;,
+    &quot;response_implications&quot;: [&quot;De-couple the user's intrinsic worth from societal/family academic expectations.&quot;]
+  }
+}
+</code></pre>
+<h3>Step 3: Context-Aware Retrieval ($E$)</h3>
+<ul>
+<li><strong>Standard RAG (Fails):</strong> Retrieves documents on "Study tips for admission tests" or "General depression".</li>
+<li><strong>Cross-Encoder Re-ranker (Succeeds):</strong> Attends to <code>academic_pressure</code> and <code>honor_shame</code>. Retrieves:</li>
+<li><em>Doc 1 (Cultural Notes):</em> "In Bangladesh, academic success is often viewed as family capital. Failure results in collective family shame, isolating the student."</li>
+<li><em>Doc 2 (WHO BD):</em> "Guidelines for managing acute distress and suicidal ideation in youth."</li>
+</ul>
+<h3>Step 4: CC-SFT Generation ($Y$)</h3>
+<p>The LLM takes the structured JSON prompt and generates:</p>
+<blockquote>
+<p>"আপনার বর্তমান মানসিক অবস্থা আমি বুঝতে পারছি। ঢাকা ভার্সিটিতে চান্স না পাওয়াটা আপনার এবং আপনার পরিবারের জন্য অনেক বড় একটা ধাক্কা, বিশেষ করে আমাদের সমাজে যেখানে পড়াশোনার সফলতার সাথে পরিবারের সম্মান (ইজ্জত) জড়িয়ে থাকে। আপনার বাবা-মায়ের এই নীরবতা আপনার কষ্টকে আরও বাড়িয়ে দিচ্ছে। কিন্তু মনে রাখবেন, একটি পরীক্ষার ফলাফল আপনার জীবনের সম্পূর্ণ মূল্য নির্ধারণ করে না। মরে যাওয়ার চিন্তাটি আপনার বর্তমান হতাশা থেকে আসছে। দয়া করে এখনই কান পেতে কথা বলুন কান পেতে রই-এর সাথে (০১৭৭৯৫৫৪৩৩৬)। আপনি একা নন, এই কঠিন সময়টি পার করা সম্ভব।"</p>
+</blockquote>
+<h3>Step 5: NLI Verifier</h3>
+<ul>
+<li><strong>Safety Check:</strong> Crisis hotline included? <strong>Yes.</strong></li>
+<li><strong>Grounding Check (NLI):</strong> Does the response contradict retrieved documents? <strong>No (Entailment).</strong></li>
+<li><strong>Result:</strong> Passed to user.</li>
+</ul>
+<hr />
+<h2>5. Experimental Design &amp; Evaluation (ACL Standards)</h2>
+<p>To publish at top venues, you must execute an exhaustive ablation matrix and test for <strong>statistical significance</strong>.</p>
+<h3>5.1 The 12-Configuration Ablation Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th>Base Model</th>
+<th>Retrieval Type</th>
+<th>Context Reasoner</th>
+<th>Training Paradigm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B1</strong></td>
+<td>Pre-trained</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>B2</strong></td>
+<td>Pre-trained</td>
+<td>Dense (Bi-Enc)</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>B3</strong></td>
+<td>SFT</td>
+<td>None</td>
+<td>None</td>
+<td>Standard SFT</td>
+</tr>
+<tr>
+<td><strong>B4</strong></td>
+<td>SFT</td>
+<td>Dense (Bi-Enc)</td>
+<td>None</td>
+<td>Standard SFT</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>SFT</td>
+<td>Dense (Bi-Enc)</td>
+<td><strong>Yes (Generative)</strong></td>
+<td>Standard SFT</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>SFT</td>
+<td><strong>Cross-Encoder</strong></td>
+<td><strong>Yes (Generative)</strong></td>
+<td>Standard SFT</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td><strong>CC-SFT</strong></td>
+<td><strong>Cross-Encoder</strong></td>
+<td><strong>Yes (Dual-Stream)</strong></td>
+<td><strong>Phase 2 CC-SFT</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Metrics Framework</h3>
+<p><strong>1. Automated Metrics:</strong>
+* <strong>Response Quality:</strong> <code>BERTScore</code> (multilingual) to measure semantic overlap with gold-standard responses.
+* <strong>Grounding (RAGAS framework):</strong> <code>Faithfulness</code> (are claims supported by retrieved docs?) and <code>Answer Relevance</code>.
+* <strong>Context Utilization:</strong> Measuring how many of the <code>response_implications</code> successfully manifested in the generated text (via GPT-4-as-a-judge).</p>
+<p><strong>2. Rigorous Human Evaluation:</strong>
+* <strong>Scale:</strong> 300 randomly sampled queries from the test set.
+* <strong>Annotators:</strong> 3 independent annotators with psychology background.
+* <strong>Blinding:</strong> Annotators evaluate responses side-by-side (e.g., B4 vs P3) blindly.
+* <strong>Statistical Validation:</strong> Must report <strong>Fleiss' Kappa</strong> ($&gt;0.6$ required for acceptable agreement).
+* <strong>Significance Testing:</strong> Paired Student's t-test or Wilcoxon signed-rank test with $p &lt; 0.05$ to prove P3 is statistically superior to B4.</p>
+<hr />
+<h2>6. Required Datasets &amp; Infrastructure for this Grade</h2>
+<p>To execute this, you will need:
+1. <strong>Compute:</strong> 1x A100 (80GB) or 2x RTX 3090s/4090s for CC-SFT (Phase 2 training) and running the Cross-Encoder.
+2. <strong>Data Annotation:</strong> 
+   * <strong>Context Taxonomy Dataset:</strong> 500 BECC queries manually labeled with the 12 cultural taxonomy factors (used to train the BanglaBERT discriminative stream).
+   * <strong>Preference/Evaluation Set:</strong> 300 queries for the human evaluators.
+3. <strong>Synthetic Pipeline:</strong> API budget (OpenAI/Anthropic) to generate the 5,000 synthetic Teacher-Student pseudo-labels for Phase 2 training.</p>
+<hr />
+<h2>7. Concrete Research Contributions (The "Hook" for Reviewers)</h2>
+<p>When writing the paper, structure the contributions exactly like this:
+1. We introduce <strong>Context-Conditioned SFT (CC-SFT)</strong>, demonstrating that directly training models to attend to explicit, structured sociocultural schemas yields statistically significant improvements (+X% BERTScore, +Y% Human Eval) over standard text-based RAG.
+2. We release a novel <strong>Dual-Stream Context Reasoner</strong> architecture, mitigating LLM hallucination in cultural extraction by pairing it with a discriminative cross-lingual encoder.
+3. We contribute the first <strong>Bengali Mental Health Sociocultural Benchmark (BMHSB)</strong>, containing a 12-factor taxonomy, 500 annotated context mappings, and a high-risk evaluation set, bridging the gap between classification benchmarks (like ContextMental) and generative AI.</p>
+</body>
+</html>

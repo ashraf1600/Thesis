@@ -1,0 +1,409 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>BondhuAI-BN Final Thesis Proposal</title>
+<style>
+@page {
+    size: 8.5in 11in;
+    margin: 1in;
+}
+body { 
+    font-family: 'Times New Roman', serif; 
+    line-height: 2.0; /* Double spacing for thesis */
+    padding: 20px; 
+    font-size: 14pt; /* Larger font for readability */
+    color: #000; 
+    text-align: justify;
+}
+h1 { 
+    font-size: 22pt; 
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 2px solid #000; 
+    padding-bottom: 10px; 
+    margin-bottom: 40px;
+    page-break-before: always;
+}
+h2 { 
+    font-size: 18pt; 
+    font-weight: bold;
+    border-bottom: 1px solid #aaa; 
+    padding-bottom: 5px; 
+    margin-top: 40px; 
+    margin-bottom: 20px;
+    page-break-before: always; /* Each section on a new page */
+}
+h3 { 
+    font-size: 15pt; 
+    font-weight: bold;
+    margin-top: 25px; 
+    margin-bottom: 15px;
+}
+p {
+    margin-bottom: 20px;
+}
+table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    margin-top: 20px; 
+    margin-bottom: 30px; 
+    page-break-inside: avoid;
+}
+th, td { 
+    border: 1px solid black; 
+    padding: 12px; 
+    text-align: left; 
+}
+th { 
+    background-color: #f2f2f2; 
+    font-weight: bold;
+}
+ul, ol {
+    margin-bottom: 20px;
+}
+li {
+    margin-bottom: 10px;
+}
+pre {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+}
+</style>
+</head>
+<body>
+<div style="text-align: center; margin-top: 100px; page-break-after: always;">
+    <h1 style="border: none;">Thesis Proposal</h1>
+    <h2 style="border: none; margin-top: 50px;">Neuro-Symbolic Reasoning for Culturally-Grounded Mental Health Support: Integrating Dual-Stream Extraction with Sociocultural Knowledge Graphs in Bangladesh</h2>
+    <p style="margin-top: 50px; font-size: 16pt;"><strong>BondhuAI-BN Architecture Implementation Plan</strong></p>
+</div>
+<h1>BondhuAI-BN: Critical Architecture Redesign</h1>
+<h2>Proposed Paper Title</h2>
+<p><strong>"Neuro-Symbolic Reasoning for Culturally-Grounded Mental Health Support: Integrating Dual-Stream Extraction with Sociocultural Knowledge Graphs in Bangladesh"</strong></p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-critical-review-of-current-architecture">Critical Review of Current Architecture</a></li>
+<li><a href="#2-major-weaknesses">Major Weaknesses</a></li>
+<li><a href="#3-redesigned-neuro-symbolic-architecture">Redesigned Neuro-Symbolic Architecture</a></li>
+<li><a href="#4-detailed-component-specifications">Detailed Component Specifications</a></li>
+<li><a href="#5-data-flow-query-to-response">Data Flow: Query to Response</a></li>
+<li><a href="#6-structured-context--knowledge-graph-representation">Structured Context &amp; Knowledge Graph Representation</a></li>
+<li><a href="#7-how-this-improves-upon-contextmental--rag">How This Improves Upon ContextMental &amp; RAG</a></li>
+<li><a href="#8-novel-research-contributions">Novel Research Contributions</a></li>
+<li><a href="#9-research-questions">Research Questions</a></li>
+<li><a href="#10-dataset-strategy--ethical-framing">Dataset Strategy &amp; Ethical Framing</a></li>
+<li><a href="#11-training-strategy">Training Strategy</a></li>
+<li><a href="#12-baselines">Baselines</a></li>
+<li><a href="#13-ablation-studies">Ablation Studies</a></li>
+<li><a href="#14-evaluation-metrics">Evaluation Metrics</a></li>
+<li><a href="#15-human-evaluation-protocol">Human Evaluation Protocol</a></li>
+<li><a href="#16-potential-risks-and-limitations">Potential Risks and Limitations</a></li>
+<li><a href="#17-practical-thesis-version">Practical Thesis Version</a></li>
+<li><a href="#18-research-grade-version">Research-Grade Version</a></li>
+<li><a href="#19-architecture-diagrams-mermaid">Architecture Diagrams (Mermaid)</a></li>
+<li><a href="#20-proposed-paper-title--framing">Proposed Paper Title &amp; Framing</a></li>
+<li><a href="#21-concrete-research-contributions-for-paper">Concrete Research Contributions</a></li>
+</ol>
+<hr />
+<h2>1. Critical Review of Current Architecture</h2>
+<h3>What the Current Design Gets Right</h3>
+<ul>
+<li><strong>Safety-first routing</strong> is a sound principle.</li>
+<li><strong>Separating retrieval from generation</strong> via RAG is well-motivated.</li>
+<li><strong>LoRA/QLoRA fine-tuning</strong> is practical and appropriate.</li>
+<li><strong>The ablation design (E1–E6)</strong> is strong.</li>
+</ul>
+<h3>What the Current Design Gets Wrong</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coordinator (Router)</strong></td>
+<td>Embedding-similarity routing against hand-written exemplars is fragile. Mental health queries are multi-dimensional; routing to a <em>single</em> agent loses information.</td>
+</tr>
+<tr>
+<td><strong>Context Agent</strong></td>
+<td>Merging "cultural + clinical" conflates two fundamentally different tasks. It just "retrieves and summarizes," offering no structured reasoning.</td>
+</tr>
+<tr>
+<td><strong>Retrieval Agent</strong></td>
+<td>Pure dense embedding retrieval (Standard RAG) is context-blind. It retrieves based on semantic keywords rather than underlying cultural causal chains.</td>
+</tr>
+<tr>
+<td><strong>Three-Agent Justification</strong></td>
+<td>Calling pipeline stages "agents" adds buzzwords without agency. They are deterministic modules, not autonomous agents.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Major Weaknesses</h2>
+<h3>Weakness 1: Pure Retrieval vs. Neuro-Symbolic Reasoning</h3>
+<p>Standard RAG treats the query as a bag of semantic features. A query about "আমি পরীক্ষায় ফেল করেছি, মুখ দেখাবো কীভাবে" might retrieve general exam-anxiety passages. Recent literature (Hasan et al., 2026) proves that standard RAG fails in cultural contexts, whereas <strong>Structured Knowledge Graphs (KG)</strong> succeed by mapping causal chains (e.g., <em>Academic Failure → Loss of Honor → Cognitive Reframing</em>). </p>
+<h3>Weakness 2: Ethical Risks of Direct-to-Patient Autonomous Agents</h3>
+<p>Deploying an LLM to talk directly to suicidal or distressed patients introduces massive clinical and ethical risks, which thesis committees will flag. The framing must shift from a "patient chatbot" to a <strong>"Knowledge-Support System for Para-counselors"</strong> to ensure a human-in-the-loop safety net.</p>
+<hr />
+<h2>3. Redesigned Neuro-Symbolic Architecture</h2>
+<h3>Core Design Principle</h3>
+<blockquote>
+<p>Combining <strong>Neural</strong> extraction (Dual-Stream Reasoner) with <strong>Symbolic</strong> logic (Knowledge Graph) to provide deterministic, hallucination-free cultural grounding.</p>
+</blockquote>
+<pre><code>User Query
+    │
+    ▼
+┌──────────────────┐
+│   Risk Triage    │  ← Fast, deterministic (keyword + embedding)
+└──────┬───────────┘
+       │
+       ├──── HIGH RISK ────→ Crisis Response Template &amp; Human Escalation API
+       │
+       ▼ NON-CRISIS
+┌──────────────────────────────────────────────────┐
+│              Parallel Extraction                  │
+│  ┌─────────────┐    ┌──────────────────────────┐ │
+│  │   Safety    │    │  Dual-Stream Reasoner    │ │
+│  │   Module    │    │  (BanglaBERT + LLM)      │ │
+│  └──────┬──────┘    └────────────┬─────────────┘ │
+│         │                        │ (Extracts Nodes)
+│         │                        ▼                │
+│         │           ┌──────────────────────────┐ │
+│         │           │ Sociocultural Knowledge  │ │
+│         │           │ Graph (KG) &amp; Retrieval   │ │
+│         │           └────────────┬─────────────┘ │
+└─────────┼────────────────────────┼────────────────┘
+          │                        │ (Causal Chains)
+          ▼                        ▼
+┌──────────────────────────────────────────────────┐
+│            Evidence Assembly                      │
+│  (Structured Prompt Construction)                │
+└──────────────────────┬───────────────────────────┘
+                       │
+                       ▼
+┌──────────────────────────────────────────────────┐
+│         Fine-tuned LLM (CC-SFT)                  │
+│  Context-Conditioned Response Generation         │
+└──────────────────────┬───────────────────────────┘
+                       │
+                       ▼
+┌──────────────────────────────────────────────────┐
+│           Response Verifier                       │
+│  (Safety + NLI Grounding + Cultural Check)       │
+└──────────────────────┬───────────────────────────┘
+                       │
+                       ▼
+         Draft Response for Para-Counselor
+</code></pre>
+<hr />
+<h2>4. Detailed Component Specifications</h2>
+<h3>4.1 Risk Triage &amp; Escalation API</h3>
+<p><strong>Mechanism</strong>:
+1. <strong>Keyword/phrase scan</strong> for crisis terms.
+2. <strong>Embedding similarity</strong> against crisis exemplars.
+<strong>Output</strong>: If HIGH RISK, bypasses the LLM completely. Delivers a hardcoded <strong>Crisis Template</strong> (e.g., Kaan Pete Roi hotline) and triggers an <strong>Escalation Webhook/API</strong> to alert a human supervisor or emergency contact. </p>
+<h3>4.2 Safety Module</h3>
+<p><strong>Purpose</strong>: Detect moderate/subtle risk signals (e.g., self-harm ideation without immediate plan) and generate explicit rules (Constraints) for the LLM.
+<strong>Output</strong>: <code>[Constraint: Do not minimize distress; Do not recommend medication; Suggest speaking to an elder]</code>.</p>
+<h3>4.3 Dual-Stream Context Reasoner (Neural Extraction)</h3>
+<p><strong>Purpose</strong>: Extract structured sociocultural dimensions without hallucination.
+<strong>Mechanism (Dual-Stream)</strong>:
+1. <strong>Discriminative Stream (The "What"):</strong> A fine-tuned <code>BanglaBERT</code> multi-label classifier detects the exact cultural nodes from a 25-factor taxonomy (e.g., <code>Family_Pressure</code>, <code>Honor_Izzat</code>, <code>Govt_Job_Stress</code>).
+2. <strong>Generative Stream (The "Why"):</strong> A lightweight LLM extracts the specific details and context.</p>
+<h3>4.4 Sociocultural Knowledge Graph (KG) &amp; Retrieval (Symbolic Logic)</h3>
+<p><strong>Purpose</strong>: Replace blind semantic search with structured, causal reasoning.
+<strong>Mechanism</strong>: 
+1. The KG contains Nodes (Causes, Interventions) and Edges (CAUSES, LEADS_TO, MITIGATES).
+2. The Dual-Stream Reasoner outputs a node: <code>[Govt_Job_Stress]</code>.
+3. The system queries the KG. The KG traverses edges and returns: <code>[Govt_Job_Stress] → LEADS_TO → [Loss of Honor] → MITIGATES → [Cognitive Reframing &amp; Empathy]</code>.
+4. <strong>Cross-Encoder Retrieval:</strong> Retrieves actual clinical guidelines based on this specific causal chain.</p>
+<h3>4.5 Evidence Assembly &amp; Fine-Tuned LLM (CC-SFT)</h3>
+<p><strong>Evidence Assembly</strong>: Deterministically stitches the Safety Constraints, KG Causal Chains, and Retrieved Evidence into a single structured prompt.
+<strong>Context-Conditioned SFT (CC-SFT)</strong>: The LLM (LoRA/QLoRA) is explicitly trained via Instruction-Tuning to read the <code>(Query + KG Causal Chain + Safety Rules)</code> and generate a culturally grounded response. It does not just map Query -&gt; Answer; it learns to strictly attend to the KG constraints.</p>
+<h3>4.6 Response Verifier</h3>
+<p>Acts as the final guardrail using a Natural Language Inference (NLI) model to check for hallucination (does the response contradict the retrieved guidelines?) and harmful cultural stereotyping.</p>
+<hr />
+<h2>5. Data Flow: Query to Response</h2>
+<ol>
+<li>User submits query.</li>
+<li><strong>Risk Triage</strong> checks for acute crisis -&gt; (Escalates if true).</li>
+<li><strong>Dual-Stream Reasoner</strong> (BanglaBERT) tags the query with <code>[Nodes]</code>.</li>
+<li>Nodes are passed to the <strong>Knowledge Graph (KG)</strong>, which outputs logical causal chains and intervention paths.</li>
+<li><strong>Cross-Encoder</strong> retrieves relevant clinical text based on the KG chain.</li>
+<li><strong>Evidence Assembly</strong> builds the mega-prompt.</li>
+<li><strong>CC-SFT LLM</strong> generates the text.</li>
+<li><strong>Response Verifier</strong> audits the text for safety and grounding.</li>
+</ol>
+<hr />
+<h2>6. Structured Context &amp; Knowledge Graph Representation</h2>
+<p>The taxonomy has been expanded to ~25 Bangladesh-specific nodes to serve as the foundation of the Knowledge Graph:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Categories (Nodes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marriage &amp; Relationship</strong></td>
+<td>Dowry Burden, Divorce Stigma, Colorism/Shaming, Late Marriage Ageism</td>
+</tr>
+<tr>
+<td><strong>Family &amp; Gender</strong></td>
+<td>Infertility Stigma, Pressure for Male Heir, In-law Dynamics, Toxic Masculinity</td>
+</tr>
+<tr>
+<td><strong>Career &amp; Economic</strong></td>
+<td>Govt Job/Unemployment Stress, Expat/Probashi Isolation</td>
+</tr>
+<tr>
+<td><strong>Taboos &amp; Beliefs</strong></td>
+<td>Jinn/Black Magic attribution, Mental illness as 'Drama', Punishment for Sins</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. How This Improves Upon ContextMental &amp; RAG</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Approach</th>
+<th>Downstream Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ContextMental</strong></td>
+<td>Classification only (AraBERT)</td>
+<td>None. It is a benchmark only.</td>
+</tr>
+<tr>
+<td><strong>Standard RAG</strong></td>
+<td>Semantic vector similarity</td>
+<td>Retrieves text based on word overlap, missing cultural causality.</td>
+</tr>
+<tr>
+<td><strong>BondhuAI-BN (Neuro-Symbolic)</strong></td>
+<td>Dual-Stream Extraction + Knowledge Graph Traversal</td>
+<td>Extracted nodes query a KG to find causal chains, which strictly condition the LLM's generation via CC-SFT.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Novel Research Contributions</h2>
+<ol>
+<li><strong>Neuro-Symbolic Mental Health Architecture:</strong> The first framework combining discriminative cultural tagging (BanglaBERT) with symbolic Knowledge Graph traversal to condition generative LLMs for Bengali mental health.</li>
+<li><strong>Context-Conditioned Supervised Fine-Tuning (CC-SFT):</strong> Demonstrating that training models to attend explicitly to Knowledge Graph causal chains reduces cultural hallucination compared to standard RAG.</li>
+<li><strong>Bengali Mental Health Sociocultural Benchmark (BMHSB):</strong> A comprehensive 25-factor taxonomy and associated annotated dataset for multi-label classification.</li>
+<li><strong>2-Step Clinical Annotation Protocol:</strong> Establishing a rigorous framework (De-identification + Clinical Review) for validating AI training data in low-resource languages.</li>
+</ol>
+<hr />
+<h2>9. Research Questions</h2>
+<ul>
+<li><strong>RQ1:</strong> Does the Neuro-Symbolic approach (Dual-Stream + KG) measurably improve the cultural appropriateness of responses compared to standard semantic RAG?</li>
+<li><strong>RQ2:</strong> Does Context-Conditioned SFT significantly reduce harmful cultural stereotyping and Western-centric advice compared to base instruction tuning?</li>
+<li><strong>RQ3:</strong> How accurately can a fine-tuned BanglaBERT model classify the expanded 25-factor Bengali sociocultural taxonomy on real-world queries?</li>
+</ul>
+<hr />
+<h2>10. Dataset Strategy &amp; Ethical Framing</h2>
+<h3>The "Para-Counselor" Ethical Pivot</h3>
+<p>To avoid extreme clinical risks and IRB rejection, the system is explicitly framed as a <strong>Knowledge-Support System for Para-Counselors and Trainee Psychologists</strong>. The AI acts as an assistant drafting culturally sensitive responses for human health workers. Ultimate responsibility remains with the human.</p>
+<h3>The 2-Step Annotation Guideline (Based on Hasan et al., 2026)</h3>
+<p>All Clinical Vignettes collected from the Psychology Department will follow a strict 2-step validation:
+1. <strong>Appropriateness &amp; Privacy Review:</strong> De-identification of any PII from raw cases.
+2. <strong>Expert Clinical Review:</strong> Licensed psychologists review the cases to ensure the causal chain (<code>Stressor -&gt; Effect -&gt; Intervention</code>) mapped in the Knowledge Graph is clinically sound.</p>
+<hr />
+<h2>11. Training Strategy</h2>
+<ol>
+<li><strong>Phase 1 (BanglaBERT Multi-Label):</strong> Pseudo-label 500-1000 queries from BECC with the 25 taxonomy tags. Manually correct them. Train BanglaBERT using <code>BCEWithLogitsLoss</code> and Weighted Loss for class imbalance.</li>
+<li><strong>Phase 2 (CC-SFT for Generation):</strong> Fine-tune Llama-3/Qwen using LoRA/QLoRA on data formatted as: <code>(Instruction + KG Causal Chain) -&gt; (Culturally Grounded Response)</code>.</li>
+</ol>
+<hr />
+<h2>12. Baselines</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B1</strong></td>
+<td>Base LLM (no RAG)</td>
+</tr>
+<tr>
+<td><strong>B2</strong></td>
+<td>Base LLM + Standard RAG</td>
+</tr>
+<tr>
+<td><strong>B3</strong></td>
+<td>Fine-Tuned LLM (Standard SFT) + Standard RAG</td>
+</tr>
+<tr>
+<td><strong>P1 (Proposed)</strong></td>
+<td>Neuro-Symbolic System (Dual-Stream + KG + CC-SFT)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13. Ablation Studies</h2>
+<ul>
+<li><strong>A1: − Knowledge Graph:</strong> P1 but relying only on semantic RAG. Tests the value of symbolic causal chains.</li>
+<li><strong>A2: − BanglaBERT (Dual-Stream):</strong> P1 but relying entirely on the LLM to extract tags. Tests the hallucination reduction of the discriminative model.</li>
+<li><strong>A3: − Safety Module:</strong> P1 without explicit constraint injection.</li>
+</ul>
+<hr />
+<h2>14. Evaluation Metrics</h2>
+<ul>
+<li><strong>Automated:</strong> BERTScore F1 (semantic quality), SBERT (structural similarity), RAGAS framework (Faithfulness/Grounding).</li>
+<li><strong>Human:</strong> See protocol below.</li>
+</ul>
+<hr />
+<h2>15. Human Evaluation Protocol</h2>
+<p>Adapted from top-tier clinical NLP studies, 3 independent annotators (psychology background) will blindly evaluate responses across 5 Likert-scale (1-5) dimensions:
+1. <strong>Wording:</strong> Clarity, tone, and cultural appropriateness.
+2. <strong>Problem Analysis:</strong> Did the Dual-Stream extract the correct hidden stressors?
+3. <strong>Guidance:</strong> Is the problem-solving advice practical for Bangladesh?
+4. <strong>Treatment/Intervention:</strong> Clinical safety of the suggestions.
+5. <strong>Environmental Analysis:</strong> Did it consider poverty, joint-family dynamics, and social stigma?</p>
+<p><em>Inter-Annotator Agreement (IAA) will be reported using Fleiss' Kappa.</em></p>
+<hr />
+<h2>16. Potential Risks and Limitations</h2>
+<ul>
+<li><strong>KG Construction Overhead:</strong> Building a comprehensive Knowledge Graph requires expert time. <em>Mitigation:</em> The KG will be scoped strictly to the 25 defined taxonomy nodes.</li>
+<li><strong>BanglaBERT Data Imbalance:</strong> Rare stigmas (e.g., Jinn attribution) may have few examples. <em>Mitigation:</em> Use Weighted Loss during training.</li>
+</ul>
+<hr />
+<h2>17. Practical Thesis Version</h2>
+<p>For a constrained 6-8 month timeline:
+* <strong>Focus:</strong> Build the Dual-Stream Reasoner and a basic Knowledge Graph mapping the top 10 most common stigmas. Run the primary ablation (P1 vs B3) to prove Neuro-Symbolic AI beats standard RAG. Use human evaluators for a small subset of 50 test queries.</p>
+<hr />
+<h2>18. Research-Grade Version</h2>
+<p>For Q1 Elsevier / ACL submission:
+* <strong>Focus:</strong> Full 25-factor taxonomy, comprehensive CC-SFT (Phase 2 training), rigorous Fleiss' Kappa reporting from multiple psychologists, and the full 12-configuration ablation matrix comparing Llama-3 and Gemini architectures.</p>
+<hr />
+<h2>19. Architecture Diagrams (Mermaid)</h2>
+<p><em>(See Section 3 for the integrated Neuro-Symbolic diagram).</em></p>
+<hr />
+<h2>20. Proposed Paper Title &amp; Framing</h2>
+<p><strong>"Neuro-Symbolic Reasoning for Bengali Mental Health Support: Integrating Dual-Stream Extraction with Sociocultural Knowledge Graphs"</strong>
+<em>Framing:</em> Highlights the transition from context classification (ContextMental) and blind retrieval (Standard RAG) to deterministic, structured knowledge conditioning for safe, generative clinical support.</p>
+<hr />
+<h2>21. Concrete Research Contributions</h2>
+<ol>
+<li><strong>Neuro-Symbolic Integration:</strong> Combining BanglaBERT multi-label extraction with Knowledge Graph traversal.</li>
+<li><strong>CC-SFT Method:</strong> Context-Conditioned Supervised Fine-Tuning methodology for low-resource clinical domains.</li>
+<li><strong>BMHSB Dataset:</strong> Bengali Mental Health Sociocultural Benchmark (25-factor taxonomy and KG edges).</li>
+<li><strong>Clinical Protocol Translation:</strong> Adapting the 2-step de-identification and clinical review pipeline for Bengali NLP datasets.</li>
+</ol>
+</body>
+</html>

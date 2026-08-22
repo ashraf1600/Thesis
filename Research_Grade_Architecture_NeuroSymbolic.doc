@@ -1,0 +1,82 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Research-Grade Architecture: Neuro-Symbolic Reasoning</title>
+<style>
+body { font-family: 'Times New Roman', serif; line-height: 1.6; padding: 40px; font-size: 12pt; color: #000; }
+h1 { color: #111; margin-top: 24px; text-align: center; font-size: 20pt; border-bottom: 2px solid #000; padding-bottom: 10px; }
+h2 { color: #222; margin-top: 25px; border-bottom: 1px solid #ccc; padding-bottom: 5px; font-size: 16pt; }
+table { border-collapse: collapse; width: 100%; margin-top: 15px; margin-bottom: 15px; }
+th, td { border: 1px solid black; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+pre { background-color: #f4f4f4; padding: 10px; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>Research-Grade Architecture: Neuro-Symbolic Reasoning for Culturally-Grounded Mental Health LLMs</h1>
+<p><strong>Proposed Title:</strong> Neuro-Symbolic Reasoning for Culturally-Grounded Mental Health LLMs: Integrating Dual-Stream Extraction with Knowledge Graphs in Low-Resource Languages
+<strong>Alternative Clinical Title:</strong> Knowledge-Grounded Generative AI for Para-Counselors: Mitigating Cultural Hallucination in Bengali Mental Health Support
+<strong>Target Venues:</strong> ACL, EMNLP, NAACL, Q1 Elsevier (e.g., Information Processing &amp; Management, Artificial Intelligence in Medicine)</p>
+<hr />
+<h2>1. Abstract &amp; Framing for Top-Tier Venues</h2>
+<p>Large Language Models (LLMs) show immense potential for mental health support but suffer from severe cultural hallucination, often imposing Western psychotherapeutic norms on non-Western users. Furthermore, relying on standard Retrieval-Augmented Generation (RAG) fails to capture complex sociocultural causal chains. To address this, we propose a <strong>Neuro-Symbolic Architecture</strong> that acts as a knowledge-support system for <strong>Para-Counselors</strong>. By combining a discriminative Dual-Stream Context Reasoner (BanglaBERT + LLM) with a symbolic Sociocultural Knowledge Graph (KG), our system deterministically maps user distress to culturally validated interventions, strictly conditioning the generative LLM via CC-SFT.</p>
+<h2>2. Core Neuro-Symbolic Architecture</h2>
+<pre><code class="language-mermaid">graph TD
+    UQ[&quot;User Query (Bengali)&quot;]
+
+    subgraph &quot;Module 1: Hybrid Safety Triage&quot;
+        S_CL[&quot;Keyword + Embedding Classifier&quot;]
+        S_F[&quot;Triage Gate&quot;]
+    end
+
+    subgraph &quot;Module 2: Dual-Stream Context Reasoner&quot;
+        CR_CL[&quot;Discriminative Stream: BanglaBERT Multi-Label&quot;]
+        CR_LLM[&quot;Generative Stream: LLM Detail Extractor&quot;]
+    end
+
+    subgraph &quot;Module 3: Knowledge Graph (KG) &amp; Retrieval&quot;
+        KG[(&quot;Sociocultural Knowledge Graph&lt;br/&gt;(308+ Nodes, Causal Edges)&quot;)]
+        DR[&quot;Cross-Encoder Re-ranker&quot;]
+    end
+
+    subgraph &quot;Module 4: Context-Conditioned Generation&quot;
+        EA[&quot;Evidence Assembly Module&quot;]
+        CC_SFT[&quot;Phase 2 CC-SFT LLM (Llama-3/Gemini)&quot;]
+    end
+
+    subgraph &quot;Module 5: Multi-Agent Response Verifier&quot;
+        NLI[&quot;NLI Grounding &amp; Safety Debate&quot;]
+    end
+
+    UQ --&gt; S_CL
+    S_CL --&gt; S_F
+    S_F -- &quot;HIGH RISK&quot; --&gt; STOP[&quot;Crisis Template &amp; Escalation Webhook&quot;]
+    S_F -- &quot;NON-CRISIS&quot; --&gt; CR_CL &amp; CR_LLM
+
+    CR_CL -- &quot;Extracted Nodes (e.g., Dowry_Stigma)&quot; --&gt; KG
+    CR_LLM -- &quot;Contextual Details&quot; --&gt; EA
+
+    KG -- &quot;Causal Chain &amp; Clinical Interventions&quot; --&gt; DR
+    DR --&gt; EA
+
+    EA -- &quot;Structured Prompt (JSON format)&quot; --&gt; CC_SFT
+    CC_SFT --&gt; NLI
+    NLI -- &quot;Fail&quot; --&gt; CC_SFT
+    NLI -- &quot;Pass&quot; --&gt; FR[&quot;Final Para-Counselor Draft&quot;]
+</code></pre>
+<h2>3. Key Scientific Contributions</h2>
+<ol>
+<li><strong>Neuro-Symbolic Integration</strong>: Replaces standard semantic RAG with Knowledge Graph (KG) traversal, conditioned by a hallucination-free BanglaBERT multi-label extractor.</li>
+<li><strong>Clinical Safety &amp; Task-Shifting</strong>: Designed explicitly for <em>Para-Counselors</em> rather than direct patients, eliminating major ethical risks (IRB compliance).</li>
+<li><strong>Bengali Mental Health Sociocultural Benchmark (BMHSB)</strong>: Development of a 25-factor taxonomy mapping poverty, stigma, and folk beliefs to clinical interventions.</li>
+</ol>
+<h2>4. Evaluation Matrix (The "ACL Standard")</h2>
+<ul>
+<li><strong>Ablation Study</strong>: Base LLM vs. Semantic RAG vs. KG-Only vs. Full Neuro-Symbolic Pipeline.</li>
+<li><strong>Human Evaluation (5 Metrics)</strong>: Wording, Problem Analysis, Guidance, Treatment/Intervention, Environmental Analysis (Evaluated by licensed psychologists).</li>
+<li><strong>2-Step Annotation Protocol</strong>: De-identification followed by Expert Clinical Review (Hasan et al., 2026).</li>
+</ul>
+</body>
+</html>

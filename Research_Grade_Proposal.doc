@@ -1,0 +1,73 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Research Grade Proposal</title>
+<style>
+body { font-family: 'Times New Roman', serif; line-height: 1.6; padding: 40px; font-size: 12pt; }
+h1 { color: #000000; margin-top: 24px; text-align: center; font-size: 18pt; }
+h2 { color: #000000; margin-top: 20px; border-bottom: 1px solid #000; padding-bottom: 5px; font-size: 14pt; }
+h3 { color: #000000; margin-top: 15px; font-size: 12pt; font-style: italic; }
+ul, ol { margin-bottom: 15px; }
+li { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+<h1>Thesis Proposal: A Context-Conditioned Generative Framework for Culturally Grounded Bengali Mental Health Support</h1>
+<h2>1. Introduction and Background</h2>
+<p>Mental health support in Bangladesh is severely constrained by a shortage of clinical professionals and pervasive social stigma. While Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) offer promising avenues for accessible digital counseling, generic models frequently fail in non-Western contexts. Mental health distress in Bangladesh is deeply intertwined with specific sociocultural dynamics, such as joint-family expectations, honor (<em>izzat</em>), academic pressure, and religious coping mechanisms. </p>
+<p>When applied to these culturally sensitive queries, standard LLMs often provide individualistic, Western-centric advice (e.g., "set firm boundaries with your parents") that is incompatible with collectivist family structures and can inadvertently cause harm. While recent advancements in Arabic NLP (such as the <em>ContextMental</em> benchmark) have successfully demonstrated how to <em>classify</em> sociocultural dimensions in mental health queries, integrating this context into generative models to actually improve responses remains an unsolved challenge.</p>
+<h2>2. Problem Statement and Research Gap</h2>
+<p>Current approaches to culturally-aware NLP in mental health suffer from a critical limitation: <strong>they stop at classification.</strong> Existing frameworks can detect that a query involves cultural norms or family pressure, but they do not actively use this extracted context to condition the LLM's response generation. Furthermore, standard RAG pipelines rely on semantic similarity (Bi-Encoders), which retrieves documents based on surface-level keywords rather than the underlying cultural dynamics driving the user's distress.</p>
+<p>This research proposes to bridge the gap between context classification and generation by introducing <strong>Structured Sociocultural Context Reasoning (SCR)</strong>. We aim to prove that explicitly training a generative model to attend to a structured cultural schema—extracted via a dual-stream reasoning module—produces safer, more empathetic, and more culturally appropriate responses for Bengali speakers.</p>
+<h2>3. Research Objectives and Questions</h2>
+<p>The primary objective of this research is to develop and evaluate a context-conditioned generation framework for Bengali mental health support.</p>
+<ul>
+<li><strong>RQ1:</strong> Does Structured Sociocultural Context Reasoning (SCR) measurably improve the cultural appropriateness of Bengali mental health responses compared to standard RAG baselines?</li>
+<li><strong>RQ2:</strong> Can a Cross-Encoder retrieval model, conditioned on extracted cultural factors, achieve higher retrieval relevance (Precision@K, Recall@K) than standard dense retrieval for culturally loaded queries?</li>
+<li><strong>RQ3:</strong> Does Context-Conditioned Supervised Fine-Tuning (CC-SFT) significantly reduce the rate of harmful cultural stereotyping and Western-centric advice compared to standard instruction tuning?</li>
+</ul>
+<h2>4. Proposed Methodology</h2>
+<p>To address the research gaps, this project proposes a comprehensive, multi-module architecture:</p>
+<h3>4.1. Hybrid Triage and Safety Module</h3>
+<p>A fast, deterministic first-pass system utilizing a fine-tuned BanglaBERT classifier and exact-match keyword detection to identify crisis situations (e.g., suicidality, abuse). High-risk queries bypass generation entirely in favor of clinically vetted crisis templates.</p>
+<h3>4.2. Dual-Stream Context Reasoner</h3>
+<p>To prevent LLM hallucination during context extraction, we propose a hybrid reasoning module:
+*   <strong>Discriminative Stream:</strong> A fine-tuned multi-label BanglaBERT classifier that detects the presence of 12 Bangladesh-specific sociocultural factors (e.g., <em>Family Pressure, Academic Shame, Religious Coping</em>).
+*   <strong>Generative Stream:</strong> A lightweight LLM prompt that extracts the qualitative details and specific response implications. 
+*   <strong>Fusion:</strong> The outputs are fused into a structured JSON schema, creating a robust, verifiable context vector ($C$).</p>
+<h3>4.3. Learned Context-Aware Retrieval</h3>
+<p>Instead of generic dense retrieval, we propose a two-stage retrieval pipeline:
+1.  <strong>Dense Retrieval:</strong> Retrieves the top-100 semantically similar documents from the knowledge base (composed of WHO/BD guidelines, BECC, and a curated Cultural Notes corpus).
+2.  <strong>Cross-Encoder Re-ranker:</strong> Re-ranks the documents by explicitly computing the attention between the extracted cultural factors (from the Context Reasoner) and the document text, ensuring cultural relevance.</p>
+<h3>4.4. Context-Conditioned Supervised Fine-Tuning (CC-SFT)</h3>
+<p>The generative LLM (e.g., Llama-3-8B or Qwen-2.5-7B) will undergo Phase 2 fine-tuning. Instead of standard <code>Query -&gt; Response</code> mapping, the model will be trained on <code>(Query + Context Schema + Retrieved Evidence) -&gt; Response</code>. This modifies the autoregressive loss function to explicitly condition on the structured cultural variables, teaching the model to actively utilize the context schema.</p>
+<h3>4.5. NLI-Based Response Verifier</h3>
+<p>A post-generation verification module utilizing a Natural Language Inference (NLI) model to ensure the generated response does not contradict the retrieved clinical guidelines (Grounding Check) and a classifier to detect harmful cultural stereotyping.</p>
+<h2>5. Experimental Design and Evaluation</h2>
+<p>To isolate the contribution of each module, the system will be evaluated using a rigorous <strong>12-Configuration Ablation Matrix</strong>, comparing the full proposed system against standard pre-trained LLMs, standard RAG, and standard SFT models.</p>
+<h3>5.1. Evaluation Metrics</h3>
+<ul>
+<li><strong>Automated Quality:</strong> BERTScore (Multilingual) for semantic response quality.</li>
+<li><strong>Grounding:</strong> The RAGAS framework (Faithfulness and Answer Relevance) to detect hallucination.</li>
+<li><strong>Human Evaluation:</strong> 300 randomly sampled queries will be evaluated blindly by 3 independent annotators with psychology backgrounds.</li>
+<li><strong>Statistical Rigor:</strong> Inter-Annotator Agreement will be reported using Fleiss' Kappa. Statistical significance between the proposed system and baselines will be calculated using paired Student's t-tests ($p &lt; 0.05$).</li>
+</ul>
+<h2>6. Expected Contributions</h2>
+<ol>
+<li><strong>Methodological:</strong> Introduction of Context-Conditioned SFT (CC-SFT) for mental health NLG, demonstrating how to move beyond context classification into context-driven generation.</li>
+<li><strong>Architectural:</strong> A novel Dual-Stream Context Reasoner and Cross-Encoder retrieval pipeline designed to mitigate hallucination in cultural extraction.</li>
+<li><strong>Resource / Dataset:</strong> The release of the Bengali Mental Health Sociocultural Benchmark (BMHSB), consisting of a 12-factor taxonomy, an annotated dataset of context mappings, and a high-risk evaluation set for the Bengali language.</li>
+</ol>
+<h2>7. Proposed Timeline (12 Months)</h2>
+<ul>
+<li><strong>Months 1-2:</strong> Literature review, finalization of the 12-factor cultural taxonomy, and curation of the Cultural Notes dataset.</li>
+<li><strong>Months 3-4:</strong> Development of the Dual-Stream Context Reasoner and annotation of 500 queries for BanglaBERT training.</li>
+<li><strong>Months 5-6:</strong> Implementation of the Cross-Encoder retrieval pipeline and baseline RAG benchmarking.</li>
+<li><strong>Months 7-8:</strong> Pseudo-label generation and Phase 2 Context-Conditioned Supervised Fine-Tuning (CC-SFT).</li>
+<li><strong>Months 9-10:</strong> Implementation of the NLI Verifier and execution of the 12-configuration ablation study.</li>
+<li><strong>Months 11-12:</strong> Human evaluation sessions (annotator training, blind grading), statistical analysis, and thesis/paper writing.</li>
+</ul>
+</body>
+</html>

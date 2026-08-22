@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BondhuAI-BN Full Implementation Plan</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.54cm;
+  }
+  body { 
+    font-family: 'Times New Roman', Times, serif; 
+    line-height: 2.0; 
+    color: #000; 
+    font-size: 14pt; 
+    text-align: justify;
+  }
+  h1 { 
+    font-size: 24pt;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 2px solid #000; 
+    padding-bottom: 20px; 
+    margin-bottom: 40px;
+    page-break-after: avoid;
+  }
+  h2 { 
+    font-size: 18pt;
+    font-weight: bold;
+    border-bottom: 1px solid #aaa; 
+    padding-bottom: 10px; 
+    margin-top: 50px; 
+    margin-bottom: 20px;
+    page-break-before: always;
+  }
+  h3 { 
+    font-size: 16pt;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 15px;
+  }
+  p {
+    margin-bottom: 20px;
+  }
+  table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    margin: 30px 0; 
+    font-size: 13pt; 
+    page-break-inside: avoid;
+  }
+  th, td { 
+    border: 1px solid #000; 
+    padding: 15px; 
+    text-align: left; 
+  }
+  th { 
+    background-color: #f0f0f0; 
+    font-weight: bold; 
+  }
+  pre { 
+    background-color: #f8f8f8; 
+    padding: 20px; 
+    border: 1px solid #ccc; 
+    font-size: 12pt; 
+    page-break-inside: avoid; 
+    white-space: pre-wrap;
+  }
+  code { 
+    font-family: 'Courier New', Courier, monospace; 
+  }
+  ul, ol {
+    margin-bottom: 20px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  .mermaid { 
+    text-align: center; 
+    margin: 40px 0; 
+    page-break-inside: avoid; 
+  }
+</style>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const blocks = document.querySelectorAll('pre code.language-mermaid');
+    blocks.forEach(block => {
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = block.textContent;
+      block.parentNode.replaceWith(div);
+    });
+  });
+</script>
+</head>
+<body>
+<p>﻿# Comprehensive Implementation Plan: Neuro-Symbolic Reasoning for Culturally-Grounded Mental Health Support in Bangladesh</p>
+<h2>1. Introduction and Clinical Context</h2>
+<p>Mental health systems in developing countries like Bangladesh face severe resource constraints. Task-shifting approaches, where para-counselors deliver frontline support, are increasingly common. While Large Language Models (LLMs) show promise in automating therapeutic responses, they inherently lack cultural sensitivity, often imposing Western psychological norms on non-Western users. </p>
+<p>This thesis introduces a <strong>Neuro-Symbolic Architecture</strong> that shifts from pure semantic generation to structured, clinically-validated reasoning. By framing the AI as a <strong>Knowledge-Support System for Para-Counselors</strong>, we eliminate the ethical risks of autonomous patient-facing chatbots while providing state-of-the-art decision support.</p>
+<hr />
+<h2>2. Weaknesses of Standard RAG in Mental Health</h2>
+<p>Standard Retrieval-Augmented Generation (RAG) relies on dense vector embeddings to fetch documents. If a user states, <em>"I failed my university exams and my parents are silent,"</em> standard RAG retrieves documents about "exam anxiety." It fails to map the sociocultural causal chain: <em>Academic Failure → Family Shame (Izzat) → Silent Treatment → Emotional Distress</em>. </p>
+<p>Recent findings (Hasan et al., 2026) confirm that replacing standard RAG with a structured <strong>Sociocultural Knowledge Graph (KG)</strong> significantly improves response appropriateness by traversing these exact causal chains.</p>
+<hr />
+<h2>3. Redesigned Neuro-Symbolic Architecture</h2>
+<p>The proposed architecture integrates discriminative neural extraction (Dual-Stream) with symbolic logic (Knowledge Graph) and generative empathy (CC-SFT LLM).</p>
+<p>`mermaid
+graph TD
+    UQ["User Query (Bengali)"]</p>
+<pre><code>subgraph "Module 1: Hybrid Safety Triage"
+    S_CL["Keyword + Embedding Classifier"]
+    S_F["Triage Gate"]
+end
+
+subgraph "Module 2: Dual-Stream Context Reasoner"
+    CR_CL["Discriminative Stream: BanglaBERT Multi-Label"]
+    CR_LLM["Generative Stream: LLM Detail Extractor"]
+end
+
+subgraph "Module 3: Knowledge Graph (KG) &amp; Retrieval"
+    KG[("Sociocultural Knowledge Graph&lt;br/&gt;(308+ Nodes, Causal Edges)")]
+    DR["Cross-Encoder Re-ranker"]
+end
+
+subgraph "Module 4: Context-Conditioned Generation"
+    EA["Evidence Assembly Module"]
+    CC_SFT["Phase 2 CC-SFT LLM (Llama-3/Gemini)"]
+end
+
+subgraph "Module 5: Multi-Agent Response Verifier"
+    NLI["NLI Grounding &amp; Safety Debate"]
+end
+
+UQ --&gt; S_CL
+S_CL --&gt; S_F
+S_F -- "HIGH RISK" --&gt; STOP["Crisis Template &amp; Escalation Webhook"]
+S_F -- "NON-CRISIS" --&gt; CR_CL &amp; CR_LLM
+
+CR_CL -- "Extracted Nodes (e.g., Dowry_Stigma)" --&gt; KG
+CR_LLM -- "Contextual Details" --&gt; EA
+
+KG -- "Causal Chain &amp; Clinical Interventions" --&gt; DR
+DR --&gt; EA
+
+EA -- "Structured Prompt (JSON format)" --&gt; CC_SFT
+CC_SFT --&gt; NLI
+NLI -- "Fail" --&gt; CC_SFT
+NLI -- "Pass" --&gt; FR["Final Para-Counselor Draft"]
+</code></pre>
+<p>`</p>
+<hr />
+<h2>4. Module Specifications in Depth</h2>
+<h3>4.1 Module 1: Hybrid Safety Triage</h3>
+<p><strong>Algorithm</strong>:
+- Calculate (E_q, E_c)$ where $ is the query embedding and $ is the crisis exemplar embedding.
+- If (Cosine) &gt; \tau$ OR Regex matches ['আত্মহত্যা', 'মরে যাবো', ...], trigger Escalation.
+- <strong>Action</strong>: Halt LLM. Send standard SMS to supervisor. Output localized template (e.g., Kaan Pete Roi).</p>
+<h3>4.2 Module 2: Dual-Stream Context Reasoner</h3>
+<p>To prevent hallucination in cultural tagging, we split the reasoning into two streams:
+- <strong>Stream A (BanglaBERT):</strong> Fine-tuned for multi-label classification across the 25-factor Bengali Mental Health Sociocultural Benchmark (BMHSB). Outputs deterministic nodes.
+- <strong>Stream B (LLM):</strong> Generates free-text response implications.
+<em>Example JSON Output:</em>
+<code>json
+{
+  "detected_nodes": ["Unemployment_Stress", "Honor_Izzat"],
+  "confidence_scores": [0.94, 0.88],
+  "reasoning": "User feels societal shame due to lack of a government job."
+}</code></p>
+<h3>4.3 Module 3: Sociocultural Knowledge Graph (KG)</h3>
+<p>The core symbolic engine. Built via collaboration with clinical psychologists.
+- <strong>Node Types</strong>: Driver (Poverty), State (Depression), Intervention (Counseling).
+- <strong>Edge Types</strong>: CAUSES, LEADS_TO, MITIGATES.
+- <strong>Traversal Logic</strong>: When Unemployment_Stress is passed to the KG, it runs a Graph Query (Cypher) to find all paths connected by MITIGATES edges, returning culturally validated coping strategies rather than generic Western advice.</p>
+<h3>4.4 Module 4: Evidence Assembly &amp; CC-SFT</h3>
+<p><strong>Evidence Assembly</strong> deterministically builds a mega-prompt combining the outputs.
+<strong>Context-Conditioned SFT (CC-SFT)</strong>: The model is not just instruction-tuned; it is conditioned on the KG output. It is forced to attend to the [KG_CONSTRAINTS] block during generation.
+<em>Training via LoRA</em>: Reduces trainable parameters by injecting rank decomposition matrices into Transformer layers, allowing full-scale fine-tuning on consumer hardware (e.g., RTX 3090).</p>
+<h3>4.5 Module 5: Response Verifier (Multi-Agent Debate)</h3>
+<p>Acts as a strict guardrail. Uses Natural Language Inference (NLI) to ensure the generated text does not contradict the retrieved KG interventions. If an LLM agent detects hallucinated medication advice, a "Debate" protocol triggers a forced regeneration.</p>
+<hr />
+<h2>5. Expanded 25-Factor Sociocultural Taxonomy (BMHSB)</h2>
+<p>This taxonomy forms the Nodes of the Knowledge Graph:</p>
+<table>
+<thead>
+<tr>
+<th>Super-Category</th>
+<th>Specific Nodes (Stigmas &amp; Pressures)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marriage &amp; Relationship</strong></td>
+<td>Dowry Burden, Divorce Stigma, Colorism/Shaming, Ageism (Late Marriage), Romantic Taboos</td>
+</tr>
+<tr>
+<td><strong>Family &amp; Gender Dynamics</strong></td>
+<td>Infertility Stigma, Pressure for Male Heir, Toxic Masculinity, In-law Abuse, Post-partum Stigma</td>
+</tr>
+<tr>
+<td><strong>Career &amp; Economic Precarity</strong></td>
+<td>Govt Job/Unemployment Stress, Probashi (Expat) Isolation, Daily Wage Anxiety</td>
+</tr>
+<tr>
+<td><strong>Supernatural &amp; Folk Beliefs</strong></td>
+<td>Jinn/Black Magic Attribution, Karma/Punishment for Sins, Mental Illness as 'Laziness'</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Dataset Strategy &amp; Clinical Annotation</h2>
+<p>Following Hasan et al. (2026), the dataset strategy relies heavily on clinically validated vignettes to train the Neuro-Symbolic architecture safely.</p>
+<h3>6.1 Data Sources</h3>
+<ol>
+<li><strong>BECC (Bengali Empathetic Conversation Corpus)</strong>: For baseline empathetic tone.</li>
+<li><strong>Clinical Vignettes (Psychology Dept)</strong>: Synthetic cases demonstrating the 25-factor taxonomy.</li>
+</ol>
+<h3>6.2 The 2-Step Clinical Annotation Protocol</h3>
+<p>To ensure rigorous academic standards:
+- <strong>Step 1: Appropriateness &amp; De-identification</strong>: Persons with Lived Experience (PWLE) and researchers remove any PII (Personally Identifiable Information) and format the narrative structurally.
+- <strong>Step 2: Expert Clinical Review</strong>: Licensed psychologists map the narratives to the Knowledge Graph. They verify the causal chain: Stressor → Psychological Effect → Applied Intervention. Cases with illogical chains are marked <em>Incomplete</em>.</p>
+<hr />
+<h2>7. Advanced Enhancements (Future Work / Best Practices)</h2>
+<ul>
+<li><strong>Direct Preference Optimization (DPO)</strong>: Psychologists will rate two generated responses (Western vs. Bengali style). The LLM is trained on these preferences (DPO), aligning it perfectly with local clinical norms without full RLHF overhead.</li>
+<li><strong>Behavioral Triage Webhooks</strong>: The Risk Triage can be upgraded to monitor typing speed and backspaces as implicit stress markers.</li>
+</ul>
+<hr />
+<h2>8. Evaluation Methodology</h2>
+<h3>8.1 Automated Metrics</h3>
+<ul>
+<li><strong>BERTScore F1</strong>: To measure contextual semantic similarity against gold-standard responses.</li>
+<li><strong>SBERT Cosine Similarity</strong>: For sentence-level structural similarity.</li>
+</ul>
+<h3>8.2 Human Evaluation Protocol</h3>
+<p>3 domain experts (psychologists) will blindly rate responses on a 5-point Likert scale across 5 clinical dimensions:
+1. <strong>Wording</strong>: Clarity, tone, and cultural appropriateness.
+2. <strong>Problem Analysis Accuracy</strong>: Did the Dual-Stream model correctly identify the root KG nodes?
+3. <strong>Problem-Solving Guidance</strong>: Practicality of the advice.
+4. <strong>Treatment/Intervention</strong>: Clinical safety and appropriateness.
+5. <strong>Environmental Analysis</strong>: Did the model consider systemic factors like poverty and patriarchy?</p>
+<p><em>Inter-Annotator Agreement (IAA)</em> will be calculated using Fleiss' Kappa.</p>
+<hr />
+<h2>9. Ablation Studies Matrix</h2>
+<p>To prove the superiority of the Neuro-Symbolic design, we will evaluate 4 configurations:
+*   <strong>B1:</strong> Base LLM (Zero-shot)
+*   <strong>B2:</strong> Base LLM + Standard RAG
+*   <strong>A1:</strong> Dual-Stream Reasoner + Standard RAG (No KG)
+*   <strong>P1:</strong> Proposed Neuro-Symbolic (Dual-Stream + Knowledge Graph + CC-SFT)</p>
+<hr />
+<h2>10. Conclusion</h2>
+<p>This Neuro-Symbolic architecture represents a paradigm shift in mental health NLP for low-resource languages. By explicitly combining the discriminative power of BanglaBERT, the logical rigor of a clinically-validated Knowledge Graph, and the generative empathy of a CC-SFT LLM, BondhuAI-BN overcomes the hallucination and cultural-blindness of standard RAG systems.</p>
+</body>
+</html>

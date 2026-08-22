@@ -1,0 +1,142 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>BondhuAI-BN Ultimate Master Proposal</title>
+<style>
+body { 
+    font-family: 'Times New Roman', serif; 
+    line-height: 1.5; 
+    padding: 40px; 
+    font-size: 12pt; 
+    color: #000; 
+    text-align: justify;
+}
+h1 { 
+    color: #000; 
+    margin-top: 24px; 
+    text-align: center; 
+    font-size: 18pt; 
+    font-weight: bold;
+    border-bottom: 2px solid #000; 
+    padding-bottom: 10px; 
+    margin-bottom: 30px;
+}
+h2 { 
+    color: #000; 
+    margin-top: 30px; 
+    border-bottom: 1px solid #aaa; 
+    padding-bottom: 5px; 
+    font-size: 14pt; 
+    font-weight: bold;
+}
+h3 { 
+    color: #000; 
+    margin-top: 20px; 
+    font-size: 12pt; 
+    font-weight: bold;
+}
+p {
+    margin-bottom: 15px;
+}
+table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    margin-top: 15px; 
+    margin-bottom: 15px; 
+}
+th, td { 
+    border: 1px solid black; 
+    padding: 10px; 
+    text-align: left; 
+}
+th { 
+    background-color: #f2f2f2; 
+    font-weight: bold;
+}
+ul, ol {
+    margin-bottom: 15px;
+}
+li {
+    margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+<p>﻿# BondhuAI-BN: A Neuro-Symbolic Architecture for Culturally-Grounded Mental Health Support</p>
+<h2>1. Abstract</h2>
+<p>Large Language Models (LLMs) have demonstrated significant potential in automating mental health support. However, generic LLMs often suffer from cultural hallucination, imposing Western psychotherapeutic norms (e.g., rigid boundary setting) on non-Western users while failing to recognize localized idioms of distress (e.g., <em>Lok-lojja</em>, <em>Jinn</em> attribution). 
+This thesis introduces <strong>BondhuAI-BN</strong>, a Neuro-Symbolic architecture designed as a knowledge-support system for <strong>Para-Counselors</strong> in Bangladesh. By moving away from direct-to-patient deployment, we mitigate critical ethical risks. Technically, we replace standard semantic Retrieval-Augmented Generation (RAG) with a Dual-Stream Context Reasoner and a Sociocultural Knowledge Graph (KG). The system deterministically maps user distress to culturally validated interventions, conditioning a fine-tuned LLM to generate safe, empathetic, and sociologically grounded responses.</p>
+<hr />
+<h2>2. Problem Statement &amp; Motivation</h2>
+<p>Mental health systems in developing countries like Bangladesh face severe resource constraints, leading to the adoption of task-shifting models where non-specialist para-counselors deliver frontline support. While LLMs could assist these workers, standard models lack explicit cultural reasoning. Standard RAG systems retrieve documents based on semantic overlap (e.g., retrieving generic "exam anxiety" guidelines for a query about "BCS failure and community shame"), completely missing the underlying sociocultural causal chains.</p>
+<p>Recent literature (Hasan et al., 2026) confirms that integrating structured Knowledge Graphs (KG) significantly outperforms standard RAG in clinical appropriateness. BondhuAI-BN advances this by introducing a Neuro-Symbolic pipeline that extracts cultural tags deterministically and traverses a KG for logical intervention mapping.</p>
+<hr />
+<h2>3. The Neuro-Symbolic Architecture</h2>
+<p>The core innovation of BondhuAI-BN is the integration of Neural extraction (BanglaBERT) with Symbolic logic (Knowledge Graph). The architecture consists of five distinct modules:</p>
+<h3>3.1 Module 1: Hybrid Safety Triage (The Guardrail)</h3>
+<p>Before any generative processing occurs, incoming queries are screened for acute crisis signals (e.g., active suicidal ideation).
+*   <strong>Mechanism</strong>: A hybrid classifier utilizing deterministic keyword matching (Regex) and dense embedding cosine similarity against a database of extreme crisis exemplars.
+*   <strong>Action</strong>: If triggered, the system halts LLM generation, issues a localized Crisis Response Template (e.g., Kaan Pete Roi hotline), and fires an Escalation Webhook to human supervisors.</p>
+<h3>3.2 Module 2: Dual-Stream Context Reasoner (Neural Extraction)</h3>
+<p>To prevent the LLM from hallucinating cultural context, we utilize a Dual-Stream approach to explicitly extract the "What" and the "Why".
+*   <strong>Stream A (Discriminative)</strong>: A fine-tuned BanglaBERT multi-label classifier. It predicts the presence of specific nodes from our 25-factor Bengali Mental Health Sociocultural Benchmark (BMHSB). Example output: [Govt_Job_Stress, Lok_Lojja].
+*   <strong>Stream B (Generative)</strong>: A lightweight LLM explicitly prompted to summarize the contextual background (e.g., "The user is being mocked by villagers for failing the BCS exam").</p>
+<h3>3.3 Module 3: Sociocultural Knowledge Graph (KG) &amp; Retrieval (Symbolic Logic)</h3>
+<p>This module replaces standard semantic RAG. It operates on a curated graph database mapping sociocultural causes to clinical interventions.
+*   <strong>Graph Structure</strong>: Nodes represent Stressors, Psychological States, and Interventions. Edges represent relationships like CAUSES, LEADS_TO, and MITIGATES.
+*   <strong>Traversal</strong>: The nodes extracted by Stream A (e.g., Lok_Lojja) are used to query the KG. 
+*   <strong>Output</strong>: The KG returns a causal chain. Example: [Govt_Job_Stress] → LEADS_TO → [Social Isolation] → MITIGATES → [Normalize failure, Separate self-worth from career].
+*   <strong>Retrieval</strong>: A Cross-Encoder retrieves specific clinical texts (e.g., WHO mhGAP guidelines) matching this exact causal chain.</p>
+<h3>3.4 Module 4: Context-Conditioned Generation (CC-SFT)</h3>
+<ul>
+<li><strong>Evidence Assembly</strong>: A deterministic script aggregates the Safety Constraints, KG Causal Chains, and Retrieved Evidence into a single JSON-structured mega-prompt.</li>
+<li><strong>Phase 2 CC-SFT LLM</strong>: The core LLM (e.g., Llama-3 8B or Gemini) is fine-tuned using LoRA/QLoRA. Crucially, it is trained to <em>attend</em> to the assembled constraints rather than just answering the prompt natively. This forces the model to generate responses strictly within the boundaries of the Knowledge Graph logic.</li>
+</ul>
+<h3>3.5 Module 5: Multi-Agent Response Verifier</h3>
+<p>The final safety net before the response is shown to the Para-Counselor.
+*   <strong>Mechanism</strong>: Uses Natural Language Inference (NLI) to check for contradiction against the retrieved clinical guidelines (Grounding Check) and runs a Safety Classifier to detect forbidden medical advice (e.g., prescribing medication).
+*   <strong>Action</strong>: If the check fails, a "Debate" protocol triggers a forced regeneration with a penalty prompt.</p>
+<hr />
+<h2>4. Data Strategy &amp; Ethical Framework</h2>
+<h3>4.1 The "Para-Counselor" Ethical Pivot</h3>
+<p>To navigate strict Institutional Review Board (IRB) constraints, BondhuAI-BN is not a direct-to-patient chatbot. It is a decision-support system for para-counselors. The AI drafts the culturally grounded response, but a human health worker reviews, edits, and delivers it to the patient.</p>
+<h3>4.2 Dataset Curation (BMHSB &amp; Clinical Vignettes)</h3>
+<p>The dataset comprises general empathetic conversations (BECC) and specialized Clinical Vignettes covering the 25-factor taxonomy (e.g., Dowry, Jinn attribution, Divorce Stigma).</p>
+<h3>4.3 Two-Step Clinical Annotation Protocol</h3>
+<p>Adopting the rigorous methodology from Hasan et al. (2026), our data collected from Psychology Departments will undergo:
+1.  <strong>Appropriateness &amp; De-identification</strong>: Persons with Lived Experience (PWLE) and annotators remove all Personally Identifiable Information (PII).
+2.  <strong>Expert Clinical Review</strong>: Licensed psychologists evaluate the vignettes to ensure the mapped Causal Chains (Stressor → Effect → Intervention) are clinically sound and safe for Bangladesh.</p>
+<hr />
+<h2>5. Evaluation Methodology</h2>
+<p>To validate the Neuro-Symbolic architecture for top-tier venues (ACL, Elsevier), we employ both automated and human evaluation.</p>
+<h3>5.1 Automated Metrics</h3>
+<ul>
+<li><strong>BERTScore F1</strong>: Evaluates the semantic contextual similarity of the generated response against psychologist-written gold standards.</li>
+<li><strong>SBERT Cosine Similarity</strong>: Measures overall sentence-level structural alignment.</li>
+</ul>
+<h3>5.2 Human Evaluation Protocol</h3>
+<p>Three independent psychologists will blindly evaluate model responses on a 5-point Likert scale across five dimensions:
+1.  <strong>Wording</strong>: Clarity, tone, and cultural appropriateness.
+2.  <strong>Problem Analysis Accuracy</strong>: Did the Dual-Stream accurately detect the cultural nodes?
+3.  <strong>Problem-Solving Guidance</strong>: Is the advice practical for the user's socioeconomic status?
+4.  <strong>Treatment/Intervention</strong>: Clinical safety of the suggestions.
+5.  <strong>Environmental Analysis</strong>: Did the model account for external systemic factors (e.g., poverty, joint-family dynamics)?</p>
+<p><em>Statistical Reliability</em>: Inter-Annotator Agreement (IAA) will be reported using Fleiss' Kappa.</p>
+<hr />
+<h2>6. Ablation Studies Matrix</h2>
+<p>We will evaluate the system across four configurations to isolate the contribution of the Knowledge Graph:
+*   <strong>B1</strong>: Base LLM (Zero-shot)
+*   <strong>B2</strong>: Base LLM + Standard RAG
+*   <strong>A1</strong>: Dual-Stream Reasoner + Standard RAG (No KG)
+*   <strong>P1</strong>: Full Neuro-Symbolic Pipeline (Dual-Stream + KG + CC-SFT)</p>
+<hr />
+<h2>7. Expected Contributions</h2>
+<ol>
+<li><strong>Neuro-Symbolic Integration</strong>: A novel architecture for low-resource clinical NLP combining BanglaBERT tagging with Knowledge Graph traversal.</li>
+<li><strong>Context-Conditioned SFT (CC-SFT)</strong>: Proving that symbolic constraint injection during fine-tuning reduces cultural hallucination.</li>
+<li><strong>Bengali Mental Health Sociocultural Benchmark (BMHSB)</strong>: Open-sourcing the 25-factor taxonomy and associated annotated dataset.</li>
+</ol>
+</body>
+</html>
