@@ -1,0 +1,1115 @@
+\documentclass[12pt,a4paper,oneside]{report}
+% -----------------------------------------------------------------------------
+% EDIT THESE FIELDS ONLY
+% -----------------------------------------------------------------------------
+
+\newcommand{\StudentName}{Towhidul Islam}
+\newcommand{\StudentID}{2104023}
+\newcommand{\Session}{2021-2022}
+
+\newcommand{\SupervisorName}{Mohammad Obaidur Rahman}
+\newcommand{\SupervisorDesignation}{Associate Professor \newline
+Department of Computer Science \& Engineering}
+
+\newcommand{\DepartmentName}{Department of Computer Science \& Engineering}
+\newcommand{\UniversityName}{Chittagong University of Engineering \& Technology (CUET)}
+\newcommand{\UniversityAddress}{Chattogram-4349, Bangladesh.}
+\newcommand{\ProgramName}{Bachelor of Science in Computer Science \& Engineering}
+
+\newcommand{\SubmissionMonth}{September, 2026}
+
+\newcommand{\ThesisTitle}{Explainable Hierarchical Detection of Religiously Hateful Memes in Bangla: A Multimodal Dataset and Model}
+
+
+% -----------------------------------------------------------------------------
+% PACKAGES AND PAGE STYLE
+% -----------------------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage[
+    a4paper,
+    top=1in,
+    bottom=1in,
+    left=1.15in,
+    right=1in
+]{geometry}
+
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+
+\usepackage{pgfgantt}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{float}
+\usepackage{caption}
+
+
+% -----------------------------------------------------------------------------
+% COLORS AND HYPERREF
+% -----------------------------------------------------------------------------
+
+\definecolor{cuetblue}{HTML}{17365D}
+\definecolor{lightblue}{HTML}{EAF1F8}
+\definecolor{darkgray}{HTML}{3F4A54}
+
+\definecolor{navy}{HTML}{1E3A8A}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{purple}{HTML}{5B45D6}
+\definecolor{coral}{HTML}{C2542F}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{cyan}{HTML}{0E7490}
+\definecolor{slate}{HTML}{334155}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=cuetblue,
+    citecolor=cuetblue,
+    urlcolor=cuetblue,
+    pdftitle={\ThesisTitle},
+    pdfauthor={\StudentName}
+}
+
+
+% -----------------------------------------------------------------------------
+% GENERAL DOCUMENT SETTINGS
+% -----------------------------------------------------------------------------
+
+\setstretch{1.17}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\setlength{\headheight}{14pt}
+
+\setlist[itemize]{
+    leftmargin=1.7em,
+    itemsep=0.25em,
+    topsep=0.35em
+}
+
+\setlist[enumerate]{
+    leftmargin=1.9em,
+    itemsep=0.25em,
+    topsep=0.35em
+}
+
+\renewcommand{\arraystretch}{1.22}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+\raggedbottom
+
+
+% -----------------------------------------------------------------------------
+% PAGE STYLE
+% -----------------------------------------------------------------------------
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small Thesis Proposal}
+\fancyhead[R]{\small \StudentID}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+
+% -----------------------------------------------------------------------------
+% CUSTOM COLUMN TYPES
+% -----------------------------------------------------------------------------
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+
+% -----------------------------------------------------------------------------
+% SMART FIGURE COMMAND
+% -----------------------------------------------------------------------------
+% Automatically inserts the image if it exists (e.g. once you export your own
+% draw.io diagram to figures/methodology_overview.pdf or figures/architecture.pdf).
+% Otherwise, displays a clean, labelled placeholder box of the requested height
+% so the document still compiles and the layout/spacing looks correct.
+%
+% Usage:
+% \smartfigure[height]{path}{caption}{label}
+% -----------------------------------------------------------------------------
+
+\newcommand{\smartfigure}[4][0.32\textheight]{%
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{#2}{%
+            \includegraphics[
+                width=0.92\linewidth,
+                height=#1,
+                keepaspectratio
+            ]{#2}%
+        }{%
+            \fbox{%
+                \parbox[c][#1][c]{0.88\linewidth}{%
+                    \centering
+                    \textbf{FIGURE PLACEHOLDER}\\[0.6em]
+                    Insert diagram at: \texttt{\detokenize{#2}}%
+                }%
+            }%
+        }%
+        \caption{#3}
+        \label{#4}
+    \end{figure}
+}
+
+
+% -----------------------------------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------------------------------
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+
+
+% -----------------------------------------------------------------------------
+% COVER PAGE
+% -----------------------------------------------------------------------------
+
+\begin{titlepage}
+
+\thispagestyle{empty}
+
+\begin{center}
+
+    {\Large\bfseries \ProgramName\par}
+
+    \vspace{1.25cm}
+
+    \rule{0.90\textwidth}{0.7pt}\par
+
+    \vspace{0.55cm}
+
+    {\LARGE\bfseries \ThesisTitle\par}
+
+    \vspace{0.55cm}
+
+    \rule{0.90\textwidth}{0.7pt}\par
+
+    \vspace{1.35cm}
+
+    {\large by\par}
+
+    \vspace{0.45cm}
+
+    {\Large\bfseries \StudentName\par}
+
+    \vspace{0.15cm}
+
+    {\large ID: \StudentID\par}
+
+    \vfill
+
+    {\large\bfseries \DepartmentName\par}
+
+    \vspace{0.28cm}
+
+    {\large \UniversityName\par}
+
+    \vspace{0.2cm}
+
+    {\large \UniversityAddress\par}
+
+    \vspace{0.9cm}
+
+    {\large \SubmissionMonth\par}
+
+\end{center}
+
+\end{titlepage}
+
+
+% -----------------------------------------------------------------------------
+% APPLICATION PAGE
+% -----------------------------------------------------------------------------
+
+\thispagestyle{empty}
+
+\begin{center}
+
+    {\large\bfseries \UniversityName}\par
+
+    \vspace{0.15cm}
+
+    {\large\bfseries \DepartmentName}\par
+
+    \vspace{0.15cm}
+
+    {\UniversityAddress}\par
+
+    \vspace{0.6cm}
+
+    {\Large\bfseries Thesis Proposal}\par
+
+    \vspace{0.15cm}
+
+    {\bfseries Application for Approval of B.Sc. Engineering Thesis/Project}\par
+
+\end{center}
+
+\vspace{0.85cm}
+
+\begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}Y@{}}
+
+Student Name & : \StudentName\\[0.35cm]
+
+Session & : \Session\\[0.35cm]
+
+Student ID & : \StudentID\\[0.35cm]
+
+Supervisor Name & : \SupervisorName\\[0.35cm]
+
+Designation & : \SupervisorDesignation\\[0.35cm]
+
+Department & : \DepartmentName\\[0.35cm]
+
+Program & : \ProgramName\\[0.35cm]
+
+Tentative Title & : \ThesisTitle\\
+
+\end{tabularx}
+
+\clearpage
+
+
+% -----------------------------------------------------------------------------
+% SUMMARY AND FRONT MATTER
+% -----------------------------------------------------------------------------
+
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+
+\chapter*{Proposal Summary}
+
+\addcontentsline{toc}{chapter}{Proposal Summary}
+
+Memes have become one of the most common vehicles through which hateful and divisive content spreads on Bangla-speaking social media. While recent studies have produced valuable Bangla multimodal meme resources -- MIMOSA \citep{ahsan2024mimosa}, BHM \citep{hossain2024deciphering}, BanHateME \citep{mia2025banhateme}, and Bn-HIB \citep{ullah2026bnhib} -- none of them is dedicated specifically to religiously hateful content, and none of them supervises its explanation output with human-written natural-language rationales. A closely related hierarchical framework with explainable AI components has recently been proposed for Bengali code-mixed memes \citep{shanto2026hierarchical}; however, it targets a general (gender/political/religious) taxonomy using post-hoc interpretability techniques rather than a religion-specific attack taxonomy trained on human-authored explanations. Likewise, ExPO-HM \citep{mei2026expohm} demonstrates that an Explain-then-Detect paradigm improves hateful-meme classification, but it relies on reinforcement-learning-generated reasoning rather than annotator-authored ground-truth explanations, and it is not evaluated on Bangla.
+
+This proposal addresses that gap. It plans to construct a dedicated, ethically collected corpus of approximately 4,000 Bangla and Bangla-English code-mixed memes carrying religiously hateful content, annotated independently by at least three native Bangla speakers with a three-level hierarchical scheme -- binary hatefulness, targeted religion, and attack type -- together with a short human-written explanation for every decision. A hierarchical multimodal architecture, combining a vision encoder, a Bangla text encoder, and a cross-modal co-attention fusion layer, will be trained with a curriculum that first learns the fine-grained sub-tasks and then the binary decision, and will finally be supervised to reproduce the style and content of the human-written explanations. The resulting system will be evaluated with standard classification metrics, a human evaluation of explanation quality, and a comparison against unimodal and existing multimodal baselines.
+
+The expected contribution is threefold: (i) the first dedicated, hierarchically annotated dataset of religiously hateful Bangla memes with paired human explanations, (ii) a hierarchical multimodal detection pipeline tailored to this dataset, and (iii) an explanation module that is supervised directly by human rationale rather than by post-hoc attribution, making the reasoning behind each decision inspectable in plain Bangla.
+
+
+% -----------------------------------------------------------------------------
+% TABLE OF CONTENTS
+% -----------------------------------------------------------------------------
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+
+\pagenumbering{arabic}
+
+
+% =============================================================================
+% CHAPTER 1
+% =============================================================================
+
+\chapter{Introduction}
+
+
+% -----------------------------------------------------------------------------
+% Context
+% -----------------------------------------------------------------------------
+
+\section{Context}
+
+Internet memes combine an image with overlaid or embedded text to convey a message quickly and often humorously. In the Bangla-speaking online community, memes have grown into one of the dominant formats of everyday social-media expression. The same properties that make memes effective for humor -- compact visual-textual framing, cultural in-jokes, and rapid shareability -- also make them an effective vehicle for hateful and divisive content, because a harmful meaning can be distributed across the image and the text so that neither modality is fully hateful on its own \citep{kiela2020hateful}.
+
+A growing body of work has begun to address multimodal hateful-meme detection specifically for Bangla. MIMOSA \citep{ahsan2024mimosa} introduced a 4,848-meme dataset labelled across five aggression-target categories, including a religious category. BHM \citep{hossain2024deciphering} introduced a 7,148-meme dataset labelled for hatefulness and for the targeted social entity. BanHateME \citep{mia2025banhateme} introduced a 3,819-meme dataset with a three-level hierarchical annotation scheme spanning binary hate, hate category, and targeted group. Bn-HIB \citep{ullah2026bnhib} introduced a 3,247-meme dataset that is the first to separate inflammatory content from direct hate speech in Bangla memes. Most recently, a hierarchical, explainable human--AI framework has been proposed for code-mixed Bengali memes that classifies hatefulness, domain, and target while applying explainable-AI (XAI) techniques to interpret model behaviour \citep{shanto2026hierarchical}.
+
+Despite this progress, none of the above resources is purpose-built around religiously hateful content, and none of them trains its model to produce a natural-language explanation supervised by human-written rationale; explainability, where present, is delivered through post-hoc interpretability of the trained classifier rather than through a dedicated explanation-generation objective.
+
+% -----------------------------------------------------------------------------
+% Motivation
+% -----------------------------------------------------------------------------
+
+\section{Motivation}
+
+Religious sentiment carries particular social weight in Bangladesh, and religiously framed hateful memes can escalate offline tension quickly once they circulate on public groups and pages. Three practical concerns motivate this proposal.
+
+\textbf{First, moderation currently depends on manual review.} Human moderators must read the embedded text, interpret the image, and judge the combined meaning, which does not scale to the volume of memes produced daily on public Bangla groups and pages.
+
+\textbf{Second, existing Bangla meme datasets treat religion as one category among several rather than as the primary object of study.} MIMOSA's religious category, BanHateME's religious hate label, and BHM's community target each capture only a slice of religiously hateful content, mixed together with political, gender-based, and other categories. A moderation system trained on such mixed-category data cannot be expected to specialise in the specific rhetorical patterns -- mockery of religious practice, negative stereotyping of a religious community, dehumanising language, or explicit calls to violence -- that recur in religious hate content.
+
+\textbf{Third, a black-box binary flag is not, by itself, useful to a moderator.} A moderation queue that says only ``hateful'' or ``not hateful'' still requires the moderator to re-read the meme to decide whether to remove it, warn the poster, or escalate it. A system that additionally states \emph{which} religion is targeted, \emph{what kind of} attack is present, and a short, human-readable justification for the decision is considerably more actionable, and is more inspectable when a decision is contested.
+
+These three concerns motivate the specific design choices of this proposal: a dataset dedicated to religious hate, a hierarchical label scheme that separates hatefulness from target and attack type, and an explanation objective supervised directly by human-written justification rather than by a post-hoc attribution technique.
+
+% -----------------------------------------------------------------------------
+% Problem Statement
+% -----------------------------------------------------------------------------
+
+\section{Problem Statement}
+
+Existing Bangla hateful-meme resources leave three gaps relevant to this proposal. First, no dataset is dedicated specifically to religiously hateful memes; religion appears only as one label among several unrelated categories in MIMOSA, BHM, and BanHateME. Second, no existing hierarchical Bangla meme framework, including the recent explainable human--AI system of \citet{shanto2026hierarchical}, defines an attack-type taxonomy specific to religious hate (mockery, stereotype, dehumanisation, call to violence) or trains an explanation module directly on human-authored rationale; interpretability in that line of work is produced after training, through attribution over an already-trained classifier, rather than as a supervised generation objective. Third, ExPO-HM \citep{mei2026expohm} shows that an Explain-then-Detect paradigm can outperform direct binary detection, but its explanations are learned through reinforcement learning from a policy manual rather than from annotator-written text, and the approach has not been evaluated on Bangla or on religious hate specifically.
+
+Therefore, there is no demonstrated framework that combines a dedicated religious-hate Bangla meme dataset, a hierarchical (binary~$\rightarrow$~target religion~$\rightarrow$~attack type) multimodal classifier, and an explanation-generation module supervised by human-written justification.
+
+% -----------------------------------------------------------------------------
+% Research Questions
+% -----------------------------------------------------------------------------
+
+\section{Research Questions}
+
+\begin{enumerate}
+
+    \item How accurately can religiously hateful memes in Bangla be detected using a hierarchical multimodal architecture, compared with unimodal and non-hierarchical multimodal baselines?
+
+    \item How accurately can the targeted religion and the attack type be identified once a meme is judged hateful, and how does conditioning each stage on the previous stage's decision affect performance compared with predicting all three labels independently?
+
+    \item Can a model trained on human-written explanations generate justifications for its decisions that human evaluators judge to be reasonable and faithful to the meme's actual content?
+
+    \item Which visual and textual cues most frequently appear in the human-written explanations for each attack type, and are these consistent across annotators?
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% Scope and Boundary
+% -----------------------------------------------------------------------------
+
+\section{Scope and Boundary}
+
+The dataset construction is limited to publicly accessible posts on Facebook groups/pages, Twitter (X), and Reddit, and to memes whose primary language is Bangla or Bangla-English code-mixed text. The target corpus size is approximately 4,000 memes, annotated by at least three native Bangla-speaking annotators of different religious and cultural backgrounds using independent labelling followed by majority voting. The attack-type taxonomy is restricted to four categories -- Mockery, Stereotype, Dehumanisation, and Call to Violence -- chosen to be mutually distinguishable by annotators without requiring specialised religious-studies training; a residual \emph{None} label is used for non-hateful memes and for hateful memes whose attack does not fit these categories. No personally identifying information (poster name, profile, location) will be retained in the released dataset, and a content warning will accompany all distributed material. The explanation module is scoped to short, template-guided or lightly generative justifications derived from the annotators' own explanation text, not to open-ended free-form generation, so that its output remains traceable to a human-authored source.
+
+
+% =============================================================================
+% CHAPTER 2
+% =============================================================================
+
+\chapter{Background and Present State}
+
+
+% -----------------------------------------------------------------------------
+% Related Work
+% -----------------------------------------------------------------------------
+
+\section{Related Work}
+
+Table~\ref{tab:relatedwork} summarises the six studies most directly relevant to this proposal, emphasising what each study contributes, its scale and validation evidence, and the aspect left open for the present work.
+
+\small
+
+\begin{longtable}{
+    @{}
+    P{0.12\textwidth}
+    P{0.19\textwidth}
+    P{0.19\textwidth}
+    P{0.13\textwidth}
+    P{0.24\textwidth}
+    @{}
+}
+
+\caption{
+    Summary of the six most relevant studies and their relevance to the proposal.
+}
+\label{tab:relatedwork}\\
+
+\toprule
+
+Study &
+Dataset and scale &
+Main approach &
+Reported result &
+Limitation relevant to this proposal \\
+
+\midrule
+
+\endfirsthead
+
+\multicolumn{5}{c}{
+    \tablename\ \thetable\ -- continued from previous page
+}\\
+
+\toprule
+
+Study &
+Dataset and scale &
+Main approach &
+Reported result &
+Limitation relevant to this proposal \\
+
+\midrule
+
+\endhead
+
+\midrule
+
+\multicolumn{5}{r}{
+    Continued on next page
+}\\
+
+\endfoot
+
+\bottomrule
+
+\endlastfoot
+
+Ahsan et al., MIMOSA (EACL 2024)
+\citep{ahsan2024mimosa}
+&
+4,848 Bangla memes; five aggression-target categories: Political, Gender, Religious, Others, Non-aggressive.
+&
+MAF (Multimodal Attentive Fusion): modality-specific attention jointly evaluated with fused features.
+&
+MAF outperforms compared unimodal and multimodal baselines on target-aggression classification.
+&
+Religion is one of five unrelated categories, not a dedicated focus; no explanation output.
+\\
+
+Hossain et al., BHM (ACL 2024)
+\citep{hossain2024deciphering}
+&
+7,148 Bangla and code-mixed memes; binary hate label and four targeted-entity classes (Individual, Organization, Community, Society).
+&
+DORA (Dual cO-attention fRAmework): co-attention over visual and textual modality-specific features.
+&
+DORA outperforms rival baselines and generalises to other low-resource hateful-meme datasets.
+&
+Target label is the social entity affected, not the religion or the attack type; no explanation output.
+\\
+
+Mia and Fahim, BanHateME (BLP-2025)
+\citep{mia2025banhateme}
+&
+3,819 Bangla memes; three-level hierarchy: binary hate, five hate categories (incl.\ Religious, 16.7\%), four targeted groups.
+&
+Hierarchical classification compared across summation, concatenation, and co-attention fusion strategies.
+&
+Co-attention fusion is most effective; hierarchical learning improves fine-grained classification.
+&
+Religious hate is one of five categories (16.7\% of hateful memes only); no attack-type taxonomy; no explanation output.
+\\
+
+Ullah et al., Bn-HIB (2026)
+\citep{ullah2026bnhib}
+&
+3,247 Bangla memes; three-class scheme: Benign, Hate, Inflammatory.
+&
+MCFM (Multi-Modal Co-Attention Fusion Model), analysing visual and textual elements jointly.
+&
+MCFM outperforms fifteen unimodal and multimodal baselines on the Bn-HIB dataset.
+&
+Distinguishes hate from inflammatory content generally; not religion-specific; no explanation output.
+\\
+
+Shanto et al. (HCII 2026)
+\citep{shanto2026hierarchical}
+&
+Code-mixed Bengali memes; three-level hierarchy: hatefulness, domain (incl.\ religious), target.
+&
+CLIP ViT + XLM-RoBERTa hierarchical model; XAI techniques applied to interpret trained model behaviour.
+&
+Reports hierarchical detection across the three levels with post-hoc interpretability visualisations.
+&
+Explainability is post-hoc attribution over an already-trained model, not a supervised explanation objective; religion is one domain among several, without an attack-type taxonomy.
+\\
+
+Mei et al., ExPO-HM (ICLR 2026)
+\citep{mei2026expohm}
+&
+Three hateful-meme benchmarks (English-language); Explain-then-Detect paradigm.
+&
+SFT warm-up on a policy manual + GRPO curriculum learning + Conditional Decision Entropy (CDE) reward.
+&
+Up to 15\% and 17\% F1 improvement over GRPO and DPO baselines on binary and fine-grained tasks.
+&
+Explanations are reinforcement-learning-generated from a policy manual, not supervised by human-written rationale; not evaluated on Bangla or on religious hate.
+\\
+
+\end{longtable}
+
+\normalsize
+
+
+% -----------------------------------------------------------------------------
+% Evidence Synthesis
+% -----------------------------------------------------------------------------
+
+\section{Evidence Synthesis and Research Gap}
+
+Two transferable findings emerge from Table~\ref{tab:relatedwork}. First, co-attention-style fusion between a vision encoder and a Bangla-capable text encoder is a consistently effective architecture for Bangla hateful-meme detection, adopted in some form by four of the six studies \citep{ahsan2024mimosa,hossain2024deciphering,mia2025banhateme,ullah2026bnhib}. Second, a hierarchical label structure -- deciding hatefulness before finer-grained sub-labels -- improves fine-grained classification over predicting all labels independently \citep{mia2025banhateme,shanto2026hierarchical}.
+
+However, no study combines this with a dataset dedicated to religious hate content and an attack-type taxonomy specific to it. Where hierarchical Bangla meme classification exists, religion is one label among several general categories, and where explainability is attempted, it is delivered by post-hoc interpretability techniques over an already-trained classifier \citep{shanto2026hierarchical} rather than by a model that is directly supervised to reproduce human-written justification. ExPO-HM demonstrates that supervising an explanation objective (rather than only a label) improves detection quality \citep{mei2026expohm}, but its explanations originate from a policy manual and reinforcement learning signal, not from annotators describing what they actually see in each meme, and its evaluation does not include Bangla.
+
+The research gap this proposal targets is therefore an \textbf{integration gap}: a religious-hate-specific Bangla dataset, a hierarchical (binary~$\rightarrow$~target religion~$\rightarrow$~attack type) multimodal model, and an explanation module supervised directly on human-authored rationale, have not been demonstrated together.
+
+
+% -----------------------------------------------------------------------------
+% Proposed Contribution
+% -----------------------------------------------------------------------------
+
+\section{Proposed Contribution}
+
+The research will contribute:
+
+\begin{itemize}
+
+\item a dedicated dataset of approximately 4,000 Bangla and Bangla-English code-mixed memes carrying religiously hateful content, annotated hierarchically (binary hate, target religion, attack type) with a paired human-written explanation for every meme;
+
+\item a hierarchical multimodal architecture, trained with a curriculum that first learns the fine-grained sub-tasks and then the binary decision, so that the shared representation is shaped by religious and attack-type semantics before the final hate judgement is made;
+
+\item an explanation-generation module supervised directly on the annotators' own explanation text, so that the system's justification for each decision is traceable to human reasoning rather than produced by a separate, post-hoc interpretability technique.
+
+\end{itemize}
+
+
+% =============================================================================
+% CHAPTER 3
+% =============================================================================
+
+\chapter{Specific Objectives and Possible Outcomes}
+
+
+% -----------------------------------------------------------------------------
+% General Objective
+% -----------------------------------------------------------------------------
+
+\section{General Objective}
+
+To construct a dedicated, hierarchically annotated Bangla dataset of religiously hateful memes with paired human explanations, and to develop and evaluate a hierarchical multimodal detection model whose explanation output is supervised by that human-written rationale.
+
+
+% -----------------------------------------------------------------------------
+% Specific Objectives
+% -----------------------------------------------------------------------------
+
+\section{Specific Objectives}
+
+\begin{enumerate}
+
+    \item To collect approximately 4,000 Bangla and Bangla-English code-mixed memes from public Facebook, Twitter, and Reddit sources and extract their embedded text using OCR.
+
+    \item To design and pilot a three-level hierarchical annotation guideline (binary hate, target religion, attack type) together with a free-text explanation field, and to annotate the collected memes with at least three native Bangla-speaking annotators per meme.
+
+    \item To measure inter-annotator agreement (Fleiss' Kappa) at each hierarchy level and finalise labels by majority voting.
+
+    \item To design and train a hierarchical multimodal model combining a vision encoder, a Bangla text encoder, and a cross-modal co-attention fusion layer, using a curriculum that warms up on the fine-grained sub-tasks before the binary decision.
+
+    \item To supervise an explanation-generation component directly on the human-written explanation field, and to evaluate its output against held-out human explanations.
+
+    \item To evaluate the complete pipeline against unimodal and existing multimodal baselines using classification metrics and a human evaluation of explanation quality.
+
+\end{enumerate}
+
+
+% -----------------------------------------------------------------------------
+% Expected Outcomes
+% -----------------------------------------------------------------------------
+
+\section{Expected Outcomes}
+
+Expected outputs include a documented, ethically collected, hierarchically annotated dataset with an accompanying content warning and data statement; a finalised annotation guideline; a trained hierarchical multimodal detection model with reported inter-annotator agreement and classification metrics; an explanation-generation module evaluated by human raters; and a final thesis report documenting where the model fails, which attack types are hardest to distinguish, and what limitations remain in the explanation output.
+
+
+% =============================================================================
+% CHAPTER 4
+% =============================================================================
+
+\chapter{Outline of Methodology}
+
+
+% -----------------------------------------------------------------------------
+% Research Design
+% -----------------------------------------------------------------------------
+
+\section{Research Design and Unit of Analysis}
+
+This study follows an empirical, dataset-construction-and-model-evaluation design. The primary unit of analysis is a single meme record, uniquely identified and associated with an image, its OCR-extracted text, a hierarchical label triplet (binary hate, target religion, attack type), and a human-written explanation. A pre-annotation guideline will define every label, provide worked examples for each attack type, and specify the tie-breaking rule used when the three annotators disagree. Raw collected memes will be preserved in their original form; every filtering, deduplication, and exclusion decision will be logged to preserve provenance and reproducibility.
+
+
+% -----------------------------------------------------------------------------
+% Overview of the Methodology
+% -----------------------------------------------------------------------------
+
+\section{Overview of the Methodology}
+
+\smartfigure[0.34\textheight]
+    {figures/methodology_overview.pdf}
+    {High-level overview of the proposed dataset-construction and hierarchical multimodal detection pipeline.}
+    {fig:methodoverview}
+
+As shown in Figure~\ref{fig:methodoverview}, the proposed methodology has two coupled branches. The \emph{dataset branch} collects candidate memes from public sources, extracts embedded text via OCR, and produces hierarchical labels and human-written explanations through independent annotation and majority voting. The \emph{model branch} designs a hierarchical multimodal architecture and trains it with a curriculum that mirrors the dataset's own hierarchy: fine-grained sub-tasks (target religion, attack type) are learned first, the binary hate decision is learned jointly with them next, and the explanation-generation component is supervised last, directly on the human-written explanation field. The two branches meet at evaluation, where the trained model is assessed both on its classification accuracy and on how closely its generated explanations match human judgement.
+
+
+% -----------------------------------------------------------------------------
+% Dataset Construction and Annotation
+% -----------------------------------------------------------------------------
+
+\section{Dataset Construction and Annotation}
+
+\subsection{Data Collection}
+
+Candidate memes will be collected from public Facebook groups/pages, Twitter (X), and Reddit, using keyword- and community-guided search to locate religiously themed meme content, followed by manual filtering to remove duplicates, low-quality images, and memes unrelated to religion. Only publicly accessible posts will be used; no private groups, direct messages, or restricted content will be accessed. Table~\ref{tab:datasetspec} summarises the target specification.
+
+\begin{table}[H]
+\centering
+\caption{Target dataset specification.}
+\label{tab:datasetspec}
+\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}Y@{}}
+\toprule
+Item & Specification \\
+\midrule
+Target size & Approximately 4,000 memes \\
+Language & Bangla and Bangla-English code-mixed \\
+Sources & Public Facebook groups/pages, Twitter (X), Reddit \\
+Annotators & At least 3 native Bangla speakers, mixed religious/cultural background \\
+Annotation method & Independent annotation, majority voting, Fleiss' Kappa agreement check \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dataset Schema}
+
+Each annotated meme will be stored as one row of \texttt{annotations.csv} following the schema in Table~\ref{tab:schema}.
+
+\begin{table}[H]
+\centering
+\caption{Proposed dataset schema (\texttt{annotations.csv}).}
+\label{tab:schema}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}p{0.14\textwidth}Y@{}}
+\toprule
+Column & Type & Description \\
+\midrule
+meme\_id & String & Unique identifier (e.g.\ \texttt{meme\_0001}) \\
+image\_path & String & Image file path (e.g.\ \texttt{images/meme\_0001.jpg}) \\
+text & String & OCR-extracted embedded text \\
+label\_hate & Integer (0/1) & 0 = Non-hateful, 1 = Hateful \\
+target\_religion & String & Islam, Hinduism, Christianity, Others, or None \\
+attack\_type & String & Mockery, Stereotype, Dehumanisation, Call to Violence, or None \\
+explanation & String & Annotator-written justification for the decision \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every meme will be labelled independently by three annotators; the final label at each hierarchy level is decided by majority vote (at least two of three in agreement), and inter-annotator agreement will be measured with Fleiss' Kappa, reported separately for each level of the hierarchy.
+
+\subsection{Attack-Type Annotation Guideline}
+
+Table~\ref{tab:attacktypes} defines the four attack-type categories used to annotate hateful memes, with an illustrative (paraphrased, non-verbatim) description of each.
+
+\begin{table}[H]
+\centering
+\caption{Attack-type taxonomy for hateful memes.}
+\label{tab:attacktypes}
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}Y@{}}
+\toprule
+Type & Definition \\
+\midrule
+Mockery & Ridicules a religion, its practices, or its figures. \\
+Stereotype & Applies a negative generalisation to an entire religious group. \\
+Dehumanisation & Compares members of a religious group to animals or objects. \\
+Call to Violence & Directly incites violence against a religious group or its property. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dataset Size Justification}
+
+A target of approximately 4,000 memes is chosen to be consistent with, and slightly larger than, comparable manually annotated Bangla meme datasets: BanHateME (3,819 memes) and Bn-HIB (3,247 memes) each report usable models and substantial inter-annotator agreement at this scale \citep{mia2025banhateme,ullah2026bnhib}. Manual annotation of 4,000 memes by three annotators, each also writing a short explanation, is judged feasible within the proposed thesis timeline (Chapter~\ref{chap:timeline}), while remaining large enough to fine-tune a multimodal model of the size described in Section~\ref{sec:architecture}.
+
+
+% -----------------------------------------------------------------------------
+% Model Architecture
+% -----------------------------------------------------------------------------
+
+\section{Proposed Model Architecture}
+\label{sec:architecture}
+
+\smartfigure[0.42\textheight]
+    {figures/architecture.pdf}
+    {Proposed hierarchical multimodal architecture. The shared representation is decoded by a cascade of three task heads, and the explanation generator is supervised directly on the human-written explanation field rather than by post-hoc attribution.}
+    {fig:architecture}
+
+The proposed model (Figure~\ref{fig:architecture}) encodes the meme image with a vision encoder (CLIP ViT or ResNet-152 \citep{radford2021clip}) and the OCR-extracted text with a Bangla-capable text encoder (BanglaBERT \citep{bhattacharjee2022banglabert} or multilingual BERT). The two modality-specific representations are combined by a cross-modal co-attention fusion layer, in the style of the fusion mechanisms used by MIMOSA and BHM \citep{ahsan2024mimosa,hossain2024deciphering}, producing a single joint representation. This joint representation is passed through a cascade of three task heads: (H1) binary hate detection, (H2) target-religion classification, conditioned on H1 predicting ``hateful'', and (H3) attack-type classification, conditioned on H2. Finally, an explanation-generation module takes the joint representation together with the three predicted labels and produces a short justification, trained to match the corresponding annotator-written explanation.
+
+\subsection{Training Strategy}
+
+Training follows a three-stage curriculum, summarised in Table~\ref{tab:curriculum}.
+
+\begin{table}[H]
+\centering
+\caption{Proposed curriculum training strategy.}
+\label{tab:curriculum}
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}Y@{}}
+\toprule
+Stage & Description \\
+\midrule
+1. Warm-up & Train on the fine-grained sub-tasks (target religion, attack type) so the model first learns religious and attack-related semantics. \\
+2. Joint fine-tuning & Fine-tune on the full hierarchy with a multi-task loss combining the binary, target-religion, and attack-type objectives, following the hierarchical-loss idea used by BanHateME \citep{mia2025banhateme}. \\
+3. Explanation alignment & Supervise the explanation-generation module on the human-written explanation field, holding the classification heads fixed or lightly fine-tuned. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Explainability (Manual, Human-Annotation-Based)
+% -----------------------------------------------------------------------------
+
+\section{Explainability: A Human-Annotation-Supervised Approach}
+\label{sec:explainability}
+
+This proposal deliberately adopts a \textbf{manual, human-annotation-based} explainability strategy, rather than the post-hoc interpretability techniques (e.g.\ attention visualisation, gradient-based attribution, or SHAP-style feature importance) used in prior hierarchical Bangla meme work \citep{shanto2026hierarchical}. The distinction matters for two reasons. First, post-hoc attribution explains \emph{what the trained model attended to}, which is not guaranteed to correspond to the actual reason a meme is hateful; a model can attend to a salient but incidental visual region while missing the actual religious slur in the text. Second, post-hoc attribution is typically presented as a heat-map or a ranked list of tokens/regions, which is harder for a non-technical moderator to read quickly than a one-sentence justification in plain Bangla.
+
+The proposed approach instead treats the annotators' own explanations as ground truth supervision for a generation objective, following the same underlying intuition as ExPO-HM's Explain-then-Detect paradigm \citep{mei2026expohm}, but replacing its reinforcement-learning-generated reasoning with directly supervised, human-authored text:
+
+\begin{enumerate}
+
+\item \textbf{Collection.} During annotation, every annotator writes a short (one- to two-sentence) explanation alongside each label decision, describing in their own words which part of the image or text motivated the label and, for hateful memes, why the chosen target religion and attack type apply.
+
+\item \textbf{Consolidation.} Where the three annotators agree on the final label but write different explanations, all explanations are retained; one is selected as the primary reference (the explanation from the majority-agreeing annotators, or a light manual edit for clarity) and the others are kept as additional references for evaluation.
+
+\item \textbf{Supervision.} The explanation-generation module (Figure~\ref{fig:architecture}) is trained to produce text close to the reference explanation, conditioned on the joint multimodal representation and the predicted hierarchical labels, using a template-guided or lightly generative decoding approach so that the output remains close to the human-authored style rather than drifting into unconstrained free generation.
+
+\item \textbf{Human evaluation.} Generated explanations for held-out memes will be rated by independent human judges (not the original annotators) on a small ordinal scale for (a) correctness of the underlying label, (b) relevance of the explanation to the meme's actual content, and (c) whether the explanation would be usable by a moderator without seeing the original annotator's text.
+
+\end{enumerate}
+
+This design keeps every explanation traceable to a human annotator's stated reasoning, and makes explanation quality a first-class, directly supervised and directly evaluated part of the system, rather than a secondary analysis performed after the classifier is trained.
+
+
+% -----------------------------------------------------------------------------
+% Validation
+% -----------------------------------------------------------------------------
+
+\section{Validation and Performance Evaluation}
+
+\subsection{Data Split}
+
+The annotated dataset will be split at the meme level into training, validation, and test sets (70\%/15\%/15\%), stratified by the binary hate label and by target religion so that all classes are represented in each split.
+
+\subsection{Classification Metrics}
+
+Binary hate detection will be reported using accuracy, precision, recall, and F1-score. Target-religion and attack-type classification will be reported using weighted F1-score, given their class imbalance. Baselines for comparison will include a text-only model (BanglaBERT), an image-only model (ResNet-152), an early-fusion model, and re-implementations of the fusion mechanisms used by MIMOSA and BHM \citep{ahsan2024mimosa,hossain2024deciphering}.
+
+\subsection{Explanation Evaluation}
+
+Explanation quality will be assessed through the human evaluation protocol described in Section~\ref{sec:explainability}, complemented by automatic text-similarity metrics (e.g.\ ROUGE, BERTScore) between generated and reference explanations, reported as a secondary, supporting signal rather than the primary measure of quality.
+
+
+% -----------------------------------------------------------------------------
+% Ethical Considerations
+% -----------------------------------------------------------------------------
+
+\section{Ethical Considerations}
+
+\begin{table}[H]
+\centering
+\caption{Ethical measures for dataset construction and release.}
+\label{tab:ethics}
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}Y@{}}
+\toprule
+Aspect & Measure \\
+\midrule
+Data collection & Only public posts collected; no private groups or direct messages accessed. \\
+Privacy & No poster names, profile links, or identifying information retained in the released dataset. \\
+Content warning & A WARNING notice will accompany the dataset, stating that it contains religiously offensive material intended for research use only. \\
+Bias mitigation & At least three annotators of different religious/cultural backgrounds per meme; disagreement patterns will be documented. \\
+Transparency & Every step of collection, filtering, and annotation will be documented in a data statement. \\
+Ethics approval & University ethics committee approval will be sought where required before dataset release. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The following notice is proposed for the dataset's \texttt{README.md}:
+
+\begin{quote}
+\small
+\textit{``WARNING: This dataset contains religiously offensive and hateful content. It is intended for academic research purposes only. The creators do not endorse or promote any form of hate speech. Viewer discretion is strongly advised.''}
+\end{quote}
+
+
+% =============================================================================
+% CHAPTER 5
+% =============================================================================
+
+\chapter{Impact Identification}
+
+
+% -----------------------------------------------------------------------------
+% Social Impact
+% -----------------------------------------------------------------------------
+
+\section{Social Impact}
+
+A working prototype could reduce the manual burden on content moderators dealing with religiously hateful Bangla memes, and could make moderation decisions easier to review because each decision is accompanied by a human-readable explanation rather than a bare label. Its practical benefit depends on the accuracy of the underlying classifier and on moderators finding the generated explanations genuinely useful, which this proposal tests directly through human evaluation rather than assuming.
+
+
+% -----------------------------------------------------------------------------
+% Research and Academic Impact
+% -----------------------------------------------------------------------------
+
+\section{Research and Academic Impact}
+
+The dataset, once released with appropriate safeguards, would be the first Bangla resource dedicated specifically to religiously hateful memes with paired human explanations, complementing the existing MIMOSA, BHM, BanHateME, and Bn-HIB resources rather than duplicating them. The explanation-supervision approach also offers a direct point of comparison against the post-hoc interpretability techniques used in related hierarchical Bangla meme work \citep{shanto2026hierarchical} and against the reinforcement-learning-based Explain-then-Detect paradigm of ExPO-HM \citep{mei2026expohm}.
+
+
+% -----------------------------------------------------------------------------
+% Technological Impact
+% -----------------------------------------------------------------------------
+
+\section{Technological Impact}
+
+The proposed hierarchical, explanation-supervised architecture is modular: the vision encoder, text encoder, and fusion layer can be replaced with newer pretrained models as they become available, and the explanation module can, in principle, be retrained on a differently scoped explanation field (e.g.\ for a different hate category) without redesigning the overall pipeline.
+
+
+% -----------------------------------------------------------------------------
+% Limitations
+% -----------------------------------------------------------------------------
+
+\section{Anticipated Limitations}
+
+The dataset will reflect the religious, cultural, and political context of the collection period and may not generalise to future meme trends or to dialectal variation not represented in the sample. Annotator disagreement on subjective attack-type boundaries (e.g.\ mockery versus stereotype) is expected and will be documented rather than resolved by fiat. The explanation module's output quality is bounded by the clarity and consistency of the annotators' own written explanations.
+
+
+% =============================================================================
+% CHAPTER 6
+% =============================================================================
+
+\chapter{Required Resources}
+
+\begin{itemize}
+
+    \item Personal computer with adequate memory and secure backup; GPU access (local or cloud, e.g.\ Google Colab Pro) for multimodal model training.
+
+    \item Python 3.x, PyTorch, Hugging Face Transformers, BanglaBERT, CLIP/ResNet, EasyOCR, Pandas, Scikit-learn.
+
+    \item Access to Facebook, Twitter (X), and Reddit public content for data collection.
+
+    \item At least three native Bangla-speaking annotators for the annotation phase.
+
+    \item Supervisor review of the annotation guideline, attack-type taxonomy, and religious-context interpretation.
+
+\end{itemize}
+
+
+% =============================================================================
+% CHAPTER 7
+% =============================================================================
+
+\chapter{Cost Estimation}
+
+\begin{table}[H]
+
+\centering
+
+\caption{
+    Provisional research implementation budget.
+}
+
+\label{tab:budget}
+
+\begin{tabularx}{
+    0.82\textwidth
+}{
+    @{}
+    Y
+    r
+    @{}
+}
+
+\toprule
+
+Item & Estimated cost (Tk.) \\
+
+\midrule
+
+Internet and data access/communication & 3,000 \\
+
+Annotator compensation & 6,000 \\
+
+Cloud GPU / compute credits & 5,000 \\
+
+Printing and binding & 2,500 \\
+
+Contingency & 1,500 \\
+
+\midrule
+
+\textbf{Grand total} & \textbf{18,000} \\
+
+\bottomrule
+
+\end{tabularx}
+
+\end{table}
+
+The budget is provisional and excludes the cost of an existing personal computer. Any additional paid dataset, extended annotator compensation, or deployment cost added later will require a revised budget and supervisor approval.
+
+
+% =============================================================================
+% CHAPTER 8
+% =============================================================================
+
+\chapter{Time Management}
+\label{chap:timeline}
+
+The proposed work is arranged over twelve months. The schedule intentionally overlaps annotation and early model development while reserving the last quarter for evaluation, writing, and revision.
+
+
+% -----------------------------------------------------------------------------
+% Gantt Chart
+% -----------------------------------------------------------------------------
+
+\begin{figure}[H]
+
+\centering
+
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=0.62cm,
+    y unit chart=0.54cm,
+    title height=1,
+    bar height=0.55,
+    group height=0.6,
+    title label font=\scriptsize\bfseries,
+    bar label font=\scriptsize,
+    group label font=\scriptsize\bfseries,
+    bar/.append style={fill=cuetblue!70},
+    group/.append style={fill=darkgray!75},
+    milestone/.append style={fill=black}
+]{1}{12}
+
+\gantttitle{Month}{12}\\
+
+\gantttitlelist{1,...,12}{1}\\
+
+\ganttgroup{ Preparation }{1}{2}\\
+
+\ganttbar{Literature review \& guideline design}{1}{2}\\
+
+\ganttbar{Data collection \& OCR extraction}{2}{4}\\
+
+\ganttgroup{Annotation}{3}{6}\\
+
+\ganttbar{Pilot annotation \& guideline revision}{3}{3}\\
+
+\ganttbar{Full annotation (3 annotators)}{4}{6}\\
+
+\ganttbar{IAA check \& majority voting}{6}{6}\\
+
+\ganttgroup{Model Development}{5}{9}\\
+
+\ganttbar{Baselines \& EDA}{5}{6}\\
+
+\ganttbar{Hierarchical model \& curriculum training}{6}{8}\\
+
+\ganttbar{Explanation-generation module}{8}{9}\\
+
+\ganttgroup{Evaluation and reporting}{9}{12}\\
+
+\ganttbar{Classification \& human explanation evaluation}{9}{10}\\
+
+\ganttbar{Prototype and thesis writing}{10}{12}\\
+
+\ganttbar{Revision and submission}{11}{12}
+
+\end{ganttchart}
+
+\caption{
+    Approximate twelve-month thesis schedule.
+}
+
+\label{fig:gantt}
+
+\end{figure}
+
+
+% =============================================================================
+% CUGS COMMITTEE
+% =============================================================================
+
+\chapter*{CUGS Committee Reference and Signatures}
+
+\addcontentsline{toc}{chapter}{CUGS Committee Reference and Signatures}
+
+\vspace{0.7cm}
+
+\begin{tabularx}{\textwidth}{@{}Y Y Y@{}}
+
+Meeting No.: &
+Resolution No.: &
+Date: \\
+
+\end{tabularx}
+
+\vfill
+
+\begin{tabularx}{\textwidth}{@{}C C@{}}
+
+\rule{0.34\textwidth}{0.4pt} &
+\rule{0.34\textwidth}{0.4pt}\\
+
+Signature of the Student &
+Signature of the Supervisor\\
+
+\end{tabularx}
+
+\vspace{1.7cm}
+
+\begin{center}
+
+\rule{0.38\textwidth}{0.4pt}\\
+
+Signature of the Head of the Department
+
+\end{center}
+
+\clearpage
+
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+
+\bibliographystyle{unsrtnat}
+
+\bibliography{references}
+
+
+% -----------------------------------------------------------------------------
+% END DOCUMENT
+% -----------------------------------------------------------------------------
+
+\end{document}

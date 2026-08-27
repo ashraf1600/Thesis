@@ -1,0 +1,160 @@
+\section{Introduction}
+\label{intro}
+This template includes chapter headings, sub headings, etc. that should be present in the thesis report. Internal organization of reports should be discussed with corresponding respectable Supervisor before submission of the report.
+
+You should break your thesis up into sections and subsections. \LaTeX{} automatically builds a table of Contents by looking at all the \verb|\chapter{}|, \verb|\section{}|, \verb|\subsection{}| and \verb|\subsubsection{}|commands you write in the source.
+
+The Table of Contents defined here only list the sections to four (4) levels. A \verb|chapter{}| is level zero (0). A \verb|\section{}| is level one (1).
+
+A \verb|\subsection{}| is level two (2).
+
+In your thesis it is likely that you will even use a \verb|subsubsection{}|, which is level three (3).
+
+The depth to which the Table of Contents is formatted is set within \file{cuetcsethesis.cls}.
+
+\subsection{Subsection}
+This portion is level 2. Also, where necessary, you can refer to sections. example: - Subsections are describe in ~\ref{intro}.
+
+\subsubsection{SubSubSection}
+This portion is level 3.
+
+\section{Background and Present State}
+Default referencing style for this thesis report has been set to IEEE style.
+
+You can use \texttt{\textbackslash cite\{citekey\}} to cite things like this \cite{10.1145/3336191.3372187} \& \cite{9091841}.
+
+To include acronyms, abbreviations, glossary, you can use \verb|\gls{}| or \verb|\Gls{}| or \verb|\glspl{}| or \verb|\Glspl{}|, etc. New glossary entry should be included in the \file{abbreviation.tex} and referenced in the text through its label such as \verb|\Gls{latex}|. Here, \Gls{latex} is an abbreviation.
+
+Normally tables with individual rows and columns may appear in your thesis. But in some special cases, there might be a scenario that forces you to combine multiple rows into one, or multiple columns into one, or both of them. The most complicated case of table is shown in the example below. Tables also usually should have captions just in case you need to refer to them (such as in \Cref{table}).
+
+\begin{table}[th]
+    \begin{center}
+    \caption{Example of a Table.}
+    \label{table}
+
+\begin{tabular}{|c|c|c|c|c|c|c|}    % seven columns
+\hline
+% produces the multi row and multi column combination in the table.
+\multirow{2}{*}{A} & \multicolumn{2}{c|}{B} & \multirow{2}{*}{X} & %
+    \multicolumn{2}{c|}{C} & \multirow{2}{*}{D} \\
+\cline{2-3}\cline{5-6}
+ & B1 & B2 & & C1 & C2 & \\
+\hline
+% the value of the table i given here
+cell1 & cell2 & cell3 & cell4 & cell5 & cell6 & cell7 \\
+\hline
+\end{tabular}
+
+    \end{center}
+\end{table}
+
+\section{Specific Objectives and Possible Outcomes}
+There will hopefully be many figures in your thesis (that should be placed in the \emph{figures} folder). The way to insert figures into your thesis is to use a code template like this:
+\begin{verbatim}
+\begin{figure}
+\centering
+\includegraphics{figures/figure_example.pdf}
+\caption{Example of figure.}
+\label{fig:sample}
+\end{figure}
+\end{verbatim}
+Also look in the source file. Putting this code into the source file produces the picture of the electron that you can see in the figure below.
+
+\begin{figure}[th]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/figure_example.pdf}
+\caption{Example of figure.}
+\label{sample}
+\end{figure}
+
+Sometimes figures don't always appear where you write them in the source. The placement depends on how much space there is on the page for the figure. Sometimes there is not enough room to fit a figure directly where it should go (in relation to the text) and so \LaTeX{} puts it at the top of the next page. Positioning figures is the job of \LaTeX{} and so you should only worry about making them look good!. Also you can change the height and width for the placement of the image, in \verb|\includegraphics[]{}|  command.
+
+Figures usually should have captions just in case you need to refer to them (such as in \Cref{sample}). \LaTeX{} is capable of using images in pdf, jpg and png format.
+
+If your thesis is going to contain heavy mathematical content, be sure that \LaTeX{} will make it look beautiful, even though it won't be able to solve the equations for you.
+
+You can write an equation, which is automatically given an equation number by \LaTeX{} like this:
+\begin{verbatim}
+\begin{equation}
+E = mc^{2}
+\label{eqn:Einstein}
+\end{equation}
+\end{verbatim}
+
+This will produce Einstein's famous energy-matter equivalence equation:
+\begin{equation}
+E = mc^{2}
+\label{Einstein}
+\end{equation}
+
+All equations you write (which are not in the middle of paragraph text) are automatically given equation numbers by \LaTeX{}. Then, it can be referred in the text as (\Cref{Einstein}). If it is short, an equation can be written in line as $x+y=1$.
+
+\section{Impact Identification}
+Some text in impact identification.
+
+\subsection{Social and Cultural Impact}
+Some text here.
+
+\subsection{Environmental Impact}
+Some text here.
+
+\subsection{Sustainability Plan}
+Some text here.
+
+\section{Outline of Methodology}
+Some text in methodology.
+
+\section{Applications}
+Some text in application.
+
+\section{Required Resources}
+Some text in resources.
+
+\subsection{Required Tools}
+Some text here.
+
+\section{Cost Estimation}
+An example of Cost estimation is shown here. This can be modified according to need.
+
+% Modify from here as necessary for your thesis or project 
+a. Cost of Data Collection :
+
+b. Cost of Materials :
+\begin{multicols}{2}
+    \begin{itemize}
+        \item Hardware Equipments 
+        \item Softwares
+        \item[Tk] 4000
+        \item[Tk] 5500
+    \end{itemize}
+\end{multicols}
+\rule[0pt]{300pt}{1pt} \par
+Total \hspace{180pt} Tk. 9500\par
+
+c. Drafting \& Binding :
+\begin{multicols}{2}
+    \begin{itemize}
+        \item Paper
+        \item Drafting
+        \item Printing
+        \item Binding
+        \item[Tk] 500
+        \item[Tk] 1000
+        \item[Tk] 500
+        \item[Tk] 400
+    \end{itemize}
+\end{multicols}
+\rule[0pt]{300pt}{1pt} \par
+Total \hspace{190pt} Tk. 2400\par
+Miscellaneous \hspace{150pt} Tk. 500\par
+\rule[0pt]{300pt}{1pt} \par
+Grand Total \hspace{150pt} Tk. 12400\par
+
+\subsection{Time Management}
+Gantt Chart for the entire timeline from beginning of thesis to the end should be added here. This distribution of timeline should be filled after consulting with corresponding respectable Supervisor. An example is given below. 
+\begin{figure}[th]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/Gantt chart.pdf}
+\caption{Example of gantt chart.}
+\label{gantt}
+\end{figure}
